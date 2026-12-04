@@ -1,96 +1,68 @@
 <?php
-require_once __DIR__ . "/../config/database.php";
+require_once __DIR__ . "/Controller.php";
 require_once __DIR__ . "/../models/Vaisseau.php";
 
-function handleVaisseau(string $action): void {
-    $pdo = getConnexion();
-    $vaisseauModel = new Vaisseau($pdo);
+class VaisseauController extends Controller
+{
+    private $vaisseauModel;
 
-    switch ($action) {
-        case 'vaisseauDetail':
-            $vaisseau = $vaisseauModel->getById((int) $_GET['id']);
-            require __DIR__ . "/../views/vaisseaux/detail.php";
-            break;
+    public function __construct()
+    {
+        parent::__construct();
+        $this->vaisseauModel = new Vaisseau($this->pdo);
+    }
 
-        case 'vaisseauAjouter':
-            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-                $imageFilename = null;
+    public function liste()
+    {
+        $vaisseaux = $this->vaisseauModel->getAll();
+        require __DIR__ . "/../views/vaisseaux/liste.php";
+    }
 
-                if (isset($_FILES['image']) && is_array($_FILES['image']) && !empty($_FILES['image']['name'])) {
-                    $uploadDir = __DIR__ . '/../public/uploads/vaisseaux/';
-                    if (!is_dir($uploadDir)) {
-                        @mkdir($uploadDir, 0777, true);
-                    }
+    public function detail()
+    {
+        $vaisseau = $this->vaisseauModel->getById((int) $_GET['id']);
+        require __DIR__ . "/../views/vaisseaux/detail.php";
+    }
 
-                    $originalName = $_FILES['image']['name'];
-                    $tmpName = $_FILES['image']['tmp_name'];
-                    $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
+    public function ajouter()
+    {
+        $this->verifierAdmin();
 
-                    $allowed = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
-                    if (in_array($ext, $allowed, true) && is_uploaded_file($tmpName)) {
-                        $imageFilename = uniqid('vaisseau_', true) . '.' . $ext;
-                        move_uploaded_file($tmpName, $uploadDir . $imageFilename);
-                    }
-                }
+        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+            $this->vaisseauModel->create([
+                ':nom'      => $_POST['nom'],
+                ':type'     => $_POST['type'],
+                ':capacite' => $_POST['capacite'],
+                ':image'    => $this->uploadImage('vaisseaux', 'vaisseau')
+            ]);
+            $this->redirection('vaisseauListe');
+        }
+        require __DIR__ . "/../views/vaisseaux/ajouter.php";
+    }
 
-                $vaisseauModel->create([
-                    ':nom'      => $_POST['nom'],
-                    ':type'     => $_POST['type'],
-                    ':capacite' => $_POST['capacite'],
-                    ':image'    => $imageFilename
-                ]);
-                header('Location: index.php?action=vaisseauListe');
-                exit;
-            }
-            require __DIR__ . "/../views/vaisseaux/ajouter.php";
-            break;
+    public function modifier()
+    {
+        $this->verifierAdmin();
+        $id = (int) $_GET['id'];
+        $vaisseau = $this->vaisseauModel->getById($id);
 
+        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+            $this->vaisseauModel->update([
+                ':nom'      => $_POST['nom'],
+                ':type'     => $_POST['type'],
+                ':capacite' => $_POST['capacite'],
+                ':image'    => $this->uploadImage('vaisseaux', 'vaisseau', $vaisseau['image']),
+                ':id'       => $id
+            ]);
+            $this->redirection('vaisseauListe');
+        }
+        require __DIR__ . "/../views/vaisseaux/modifier.php";
+    }
 
-        case 'vaisseauModifier':
-            $vaisseau = $vaisseauModel->getById((int) $_GET['id']);
-            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-                $imageFilename = $vaisseau['image'] ?? null;
-
-                if (isset($_FILES['image']) && is_array($_FILES['image']) && !empty($_FILES['image']['name'])) {
-                    $uploadDir = __DIR__ . '/../public/uploads/vaisseaux/';
-                    if (!is_dir($uploadDir)) {
-                        @mkdir($uploadDir, 0777, true);
-                    }
-
-                    $originalName = $_FILES['image']['name'];
-                    $tmpName = $_FILES['image']['tmp_name'];
-                    $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
-
-                    $allowed = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
-                    if (in_array($ext, $allowed, true) && is_uploaded_file($tmpName)) {
-                        $imageFilename = uniqid('vaisseau_', true) . '.' . $ext;
-                        move_uploaded_file($tmpName, $uploadDir . $imageFilename);
-                    }
-                }
-
-                $vaisseauModel->update([
-                    ':nom'      => $_POST['nom'],
-                    ':type'     => $_POST['type'],
-                    ':capacite' => $_POST['capacite'],
-                    ':image'    => $imageFilename,
-                    ':id'       => $_GET['id']
-                ]);
-                header('Location: index.php?action=vaisseauListe');
-                exit;
-            }
-            require __DIR__ . "/../views/vaisseaux/modifier.php";
-            break;
-
-
-        case 'vaisseauSupprimer':
-            $vaisseauModel->delete((int) $_GET['id']);
-            header('Location: index.php?action=vaisseauListe');
-            exit;
-
-        default:
-            $vaisseaux = $vaisseauModel->getAll();
-            require __DIR__ . "/../views/vaisseaux/liste.php";
-            break;
+    public function supprimer()
+    {
+        $this->verifierAdmin();
+        $this->vaisseauModel->delete((int) $_GET['id']);
+        $this->redirection('vaisseauListe');
     }
 }
-?>

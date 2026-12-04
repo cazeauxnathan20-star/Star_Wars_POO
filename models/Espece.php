@@ -9,19 +9,19 @@ class Espece
         $this->pdo = $pdo;
     }
 
-    public function getAll(): array
+    public function getAll()
     {
         return $this->pdo->query("SELECT * FROM espece")->fetchAll();
     }
 
-    public function getById(int $id): array|false
+    public function getById(int $id)
     {
         $statement = $this->pdo->prepare("SELECT * FROM espece WHERE id_espece = :id");
         $statement->execute([':id' => $id]);
         return $statement->fetch();
     }
 
-    public function create(array $data): void
+    public function create(array $data)
     {
         $statement = $this->pdo->prepare(
             "INSERT INTO espece (nom, description, image)
@@ -30,7 +30,7 @@ class Espece
         $statement->execute($data);
     }
 
-    public function update(array $data): void
+    public function update(array $data)
     {
         $statement = $this->pdo->prepare(
             "UPDATE espece SET nom = :nom, description = :description, image = :image
@@ -39,7 +39,7 @@ class Espece
         $statement->execute($data);
     }
 
-    public function delete(int $id): void
+    public function delete(int $id)
     {
         $statement = $this->pdo->prepare("DELETE FROM espece WHERE id_espece = :id");
         $statement->execute([':id' => $id]);

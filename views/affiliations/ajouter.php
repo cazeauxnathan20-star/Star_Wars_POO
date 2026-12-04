@@ -1,10 +1,10 @@
-﻿<?php $pageTitle = 'Ajouter une affiliation'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Ajouter une affiliation'; require __DIR__ . '/../layout_header.php'; ?>
 <h1>Ajouter une affiliation</h1>
-<form method="POST" action="?action=ajouter">
+<form method="POST" action="?action=affiliationAjouter">
     <label>Nom : <input type="text" name="nom" required></label><br>
     <button type="submit">Ajouter</button>
 </form>
-<a href="affiliation.php">← Retour</a>
+<a href="index.php?action=affiliationListe">← Retour</a>
 <?php require __DIR__ . '/../layout_footer.php'; ?>
 
 

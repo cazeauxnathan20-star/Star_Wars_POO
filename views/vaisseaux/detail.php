@@ -1,4 +1,4 @@
-﻿<?php $pageTitle = 'Détails du vaisseau'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Détails du vaisseau'; require __DIR__ . '/../layout_header.php'; ?>
 <h1><?= $vaisseau['nom'] ?></h1>
 
 <?php if (!empty($vaisseau['image'])): ?>

@@ -1,54 +1,64 @@
 <?php
-require_once __DIR__ . "/../config/database.php";
+require_once __DIR__ . "/Controller.php";
 require_once __DIR__ . "/../models/Utilisateur.php";
 
-function handleUtilisateur(string $action): void {
-    $pdo = getConnexion();
-    $utilisateurModel = new Utilisateur($pdo);
+class UtilisateurController extends Controller
+{
+    private $utilisateurModel;
 
-    switch ($action) {
-        case 'utilisateurDetail':
-            $utilisateur = $utilisateurModel->getById((int) $_GET['id']);
-            require __DIR__ . "/../views/utilisateurs/detail.php";
-            break;
+    public function __construct()
+    {
+        parent::__construct();
+        $this->utilisateurModel = new Utilisateur($this->pdo);
+    }
 
-        case 'utilisateurAjouter':
-            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-                $utilisateurModel->create([
-                    ':pseudo'       => $_POST['pseudo'],
-                    ':email'        => $_POST['email'],
-                    ':mot_de_passe' => $_POST['mot_de_passe']
-                ]);
-                header('Location: index.php?action=utilisateurListe');
-                exit;
+    public function liste()
+    {
+        $this->verifierAdmin();
+        $utilisateurs = $this->utilisateurModel->getAll();
+        require __DIR__ . "/../views/utilisateurs/liste.php";
+    }
+
+    public function detail()
+    {
+        $this->verifierAdmin();
+        $utilisateur = $this->utilisateurModel->getById((int) $_GET['id']);
+        require __DIR__ . "/../views/utilisateurs/detail.php";
+    }
+
+    public function ajouter()
+    {
+        $this->verifierAdmin();
+
+        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+            $this->utilisateurModel->create($_POST['pseudo'], $_POST['email'], $_POST['mot_de_passe'], $_POST['role']);
+            $this->redirection('utilisateurListe');
+        }
+        require __DIR__ . "/../views/utilisateurs/ajouter.php";
+    }
+
+    public function modifier()
+    {
+        $this->verifierAdmin();
+        $id = (int) $_GET['id'];
+
+        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+            $this->utilisateurModel->update($id, $_POST['pseudo'], $_POST['email'], $_POST['role']);
+
+            if ($_POST['mot_de_passe'] != "") {
+                $this->utilisateurModel->updateMotDePasse($id, $_POST['mot_de_passe']);
             }
-            require __DIR__ . "/../views/utilisateurs/ajouter.php";
-            break;
+            $this->redirection('utilisateurListe');
+        }
 
-        case 'utilisateurModifier':
-            $utilisateur = $utilisateurModel->getById((int) $_GET['id']);
-            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-                $utilisateurModel->update([
-                    ':pseudo'       => $_POST['pseudo'],
-                    ':email'        => $_POST['email'],
-                    ':mot_de_passe' => $_POST['mot_de_passe'],
-                    ':id'           => $_GET['id']
-                ]);
-                header('Location: index.php?action=utilisateurListe');
-                exit;
-            }
-            require __DIR__ . "/../views/utilisateurs/modifier.php";
-            break;
+        $utilisateur = $this->utilisateurModel->getById($id);
+        require __DIR__ . "/../views/utilisateurs/modifier.php";
+    }
 
-        case 'utilisateurSupprimer':
-            $utilisateurModel->delete((int) $_GET['id']);
-            header('Location: index.php?action=utilisateurListe');
-            exit;
-
-        default:
-            $utilisateurs = $utilisateurModel->getAll();
-            require __DIR__ . "/../views/utilisateurs/liste.php";
-            break;
+    public function supprimer()
+    {
+        $this->verifierAdmin();
+        $this->utilisateurModel->delete((int) $_GET['id']);
+        $this->redirection('utilisateurListe');
     }
 }
-?>

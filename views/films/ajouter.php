@@ -1,4 +1,4 @@
-﻿<?php $pageTitle = 'Ajouter un film'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Ajouter un film'; require __DIR__ . '/../layout_header.php'; ?>
 <h1>Ajouter un film</h1>
 <form method="POST" action="index.php?action=filmAjouter">
     <label>Titre : <input type="text" name="titre" required></label><br>

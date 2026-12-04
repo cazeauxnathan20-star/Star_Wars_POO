@@ -1,40 +1,47 @@
 <?php
-require_once __DIR__ . "/../config/database.php";
+require_once __DIR__ . "/Controller.php";
 require_once __DIR__ . "/../models/Commentaire.php";
-require_once __DIR__ . "/../models/Utilisateur.php";
 require_once __DIR__ . "/../models/Personnage.php";
 
-function actionCommentaireIndex() {
-    $pdo = getConnexion();
-    $commentaires = (new Commentaire($pdo))->getAll();
-    require __DIR__ . "/../views/commentaires/liste.php";
-}
+class CommentaireController extends Controller
+{
+    private $commentaireModel;
 
-function actionCommentaireAjouter() {
-    $pdo = getConnexion();
-    $commentaireModel = new Commentaire($pdo);
-
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $commentaireModel->create([
-            ':contenu' => $_POST['contenu'],
-            ':id_user' => $_POST['id_user'],
-            ':id_personnage' => $_POST['id_personnage']
-        ]);
-        header('Location: index.php?action=commentaireListe');
-        exit;
+    public function __construct()
+    {
+        parent::__construct();
+        $this->commentaireModel = new Commentaire($this->pdo);
     }
 
-    $utilisateurs = (new Utilisateur($pdo))->getAll();
-    $personnages = (new Personnage($pdo))->getAll();
+    public function liste()
+    {
+        $commentaires = $this->commentaireModel->getAll();
+        require __DIR__ . "/../views/commentaires/liste.php";
+    }
 
-    require __DIR__ . "/../views/commentaires/ajouter.php";
+    public function ajouter()
+    {
+        $this->verifierConnexion();
+
+        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+            $this->commentaireModel->create([
+                ':contenu'       => trim($_POST['contenu']),
+                ':id_user'       => $_SESSION['utilisateur']['id_user'],
+                ':id_personnage' => (int) $_POST['id_personnage']
+            ]);
+            $this->redirection('commentaireListe');
+        }
+
+        $personnageModel = new Personnage($this->pdo);
+        $personnages = $personnageModel->getAll();
+
+        require __DIR__ . "/../views/commentaires/ajouter.php";
+    }
+
+    public function supprimer()
+    {
+        $this->verifierAdmin();
+        $this->commentaireModel->delete((int) $_GET['id']);
+        $this->redirection('commentaireListe');
+    }
 }
-
-function actionCommentaireSupprimer() {
-    $pdo = getConnexion();
-    (new Commentaire($pdo))->delete((int) $_GET['id']);
-    header('Location: index.php?action=commentaireListe');
-    exit;
-}
-
-?>

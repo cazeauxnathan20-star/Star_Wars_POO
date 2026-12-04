@@ -1,4 +1,4 @@
-﻿<?php $pageTitle = 'Modifier un personnage'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Modifier un personnage'; require __DIR__ . '/../layout_header.php'; ?>
 <h1>Modifier <?= $personnage['prenom'] ?> <?= $personnage['nom'] ?></h1>
 <form method="POST" action="?action=personnageModifier&id=<?= $personnage['id_personnage'] ?>" enctype="multipart/form-data">
 

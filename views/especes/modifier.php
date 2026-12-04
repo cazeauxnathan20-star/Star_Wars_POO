@@ -1,4 +1,4 @@
-﻿<?php $pageTitle = 'Modifier une espèce'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Modifier une espèce'; require __DIR__ . '/../layout_header.php'; ?>
 <h1>Modifier <?= $espece['nom'] ?></h1>
 <form method="POST" action="?action=especeModifier&id=<?= $espece['id_espece'] ?>" enctype="multipart/form-data">
 

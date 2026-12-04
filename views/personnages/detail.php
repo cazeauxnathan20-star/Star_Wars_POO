@@ -1,4 +1,4 @@
-﻿<?php $pageTitle = 'Détails du personnage'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Détails du personnage'; require __DIR__ . '/../layout_header.php'; ?>
 <h1><?= $personnage['prenom'] ?> <?= $personnage['nom'] ?></h1>
 
 <?php if (!empty($personnage['image'])): ?>

@@ -9,19 +9,19 @@ class Film
         $this->pdo = $pdo;
     }
 
-    public function getAll(): array
+    public function getAll()
     {
         return $this->pdo->query("SELECT * FROM film ORDER BY episode")->fetchAll();
     }
 
-    public function getById(int $id): array|false
+    public function getById(int $id)
     {
         $statement = $this->pdo->prepare("SELECT * FROM film WHERE id_film = :id");
         $statement->execute([':id' => $id]);
         return $statement->fetch();
     }
 
-    public function create(array $data): void
+    public function create(array $data)
     {
         $statement = $this->pdo->prepare(
             "INSERT INTO film (titre, date_sortie, episode, image_url)
@@ -30,7 +30,7 @@ class Film
         $statement->execute($data);
     }
 
-    public function update(array $data): void
+    public function update(array $data)
     {
         $statement = $this->pdo->prepare(
             "UPDATE film
@@ -40,7 +40,7 @@ class Film
         $statement->execute($data);
     }
 
-    public function delete(int $id): void
+    public function delete(int $id)
     {
         $statement = $this->pdo->prepare("DELETE FROM film WHERE id_film = :id");
         $statement->execute([':id' => $id]);

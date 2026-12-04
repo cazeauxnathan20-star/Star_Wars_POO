@@ -2,9 +2,9 @@
 
 class Personnage
 {
-    private $pdo;
+    private PDO $pdo;
 
-    public function __construct($pdo)
+    public function __construct(PDO $pdo)
     {
         $this->pdo = $pdo;
     }
@@ -18,7 +18,7 @@ class Personnage
         return $this->pdo->query($sql)->fetchAll();
     }
 
-    public function search($term)
+    public function search(string $term)
     {
         $sql = "SELECT p.*, e.nom AS espece, pl.nom AS planete
                 FROM personnage p
@@ -37,7 +37,7 @@ class Personnage
         return $statement->fetchAll();
     }
 
-    public function getById($id)
+    public function getById(int $id)
     {
         $sql = "SELECT p.*, e.nom AS espece, pl.nom AS planete
                 FROM personnage p
@@ -49,7 +49,7 @@ class Personnage
         return $statement->fetch();
     }
 
-    public function create($data)
+    public function create(array $data)
     {
         $statement = $this->pdo->prepare(
             "INSERT INTO personnage (nom, prenom, date_naissance, id_espece, id_planete, image)
@@ -58,7 +58,7 @@ class Personnage
         $statement->execute($data);
     }
 
-    public function update($data)
+    public function update(array $data)
     {
         $statement = $this->pdo->prepare(
             "UPDATE personnage
@@ -69,7 +69,7 @@ class Personnage
         $statement->execute($data);
     }
 
-    public function delete($id)
+    public function delete(int $id)
     {
         $statement = $this->pdo->prepare("DELETE FROM personnage WHERE id_personnage = :id");
         $statement->execute([':id' => $id]);

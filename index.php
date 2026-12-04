@@ -1,11 +1,13 @@
 <?php
+session_start();
+
 require_once __DIR__ . "/controllers/RouterControllers.php";
 
-$action = $_GET['action'] ?? 'defaut';
-if (!is_string($action)) {
-    http_response_code(404);
-    echo "<h1>404 - Action introuvable</h1>";
-    exit;
+if (isset($_GET['action']) && $_GET['action'] != '') {
+    $action = $_GET['action'];
+} else {
+    $action = 'accueil';
 }
 
-dispatchAction($action);
+$router = new Router();
+$router->executer($action);

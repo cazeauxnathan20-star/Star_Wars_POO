@@ -1,100 +1,66 @@
 <?php
-require_once __DIR__ . "/../config/database.php";
+require_once __DIR__ . "/Controller.php";
 require_once __DIR__ . "/../models/Espece.php";
 
-function actionEspeceIndex(): void {
-    $pdo = getConnexion();
-    $especes = (new Espece($pdo))->getAll();
-    require __DIR__ . "/../views/especes/liste.php";
-}
+class EspeceController extends Controller
+{
+    private $especeModel;
 
-function actionEspeceDetail() {
-    $pdo = getConnexion();
-    $espece = (new Espece($pdo))->getById((int) $_GET['id']);
-    require __DIR__ . "/../views/especes/detail.php";
-}
-
-function actionEspeceAjouter() {
-    $pdo = getConnexion();
-    $especeModel = new Espece($pdo);
-
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $imageFilename = null;
-
-        if (isset($_FILES['image']) && is_array($_FILES['image']) && !empty($_FILES['image']['name'])) {
-            $uploadDir = __DIR__ . '/../public/uploads/especes/';
-            if (!is_dir($uploadDir)) {
-                @mkdir($uploadDir, 0777, true);
-            }
-
-            $originalName = $_FILES['image']['name'];
-            $tmpName = $_FILES['image']['tmp_name'];
-            $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
-
-            $allowed = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
-            if (in_array($ext, $allowed, true) && is_uploaded_file($tmpName)) {
-                $imageFilename = uniqid('espece_', true) . '.' . $ext;
-                move_uploaded_file($tmpName, $uploadDir . $imageFilename);
-            }
-        }
-
-        $especeModel->create([
-            ':nom' => $_POST['nom'],
-            ':description' => $_POST['description'],
-            ':image' => $imageFilename
-        ]);
-
-        header('Location: index.php?action=especeListe');
-        exit;
+    public function __construct()
+    {
+        parent::__construct();
+        $this->especeModel = new Espece($this->pdo);
     }
 
-    require __DIR__ . "/../views/especes/ajouter.php";
-}
-
-function actionEspeceModifier() {
-    $pdo = getConnexion();
-    $especeModel = new Espece($pdo);
-    $espece = $especeModel->getById((int) $_GET['id']);
-
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $imageFilename = $espece['image'] ?? null;
-
-        if (isset($_FILES['image']) && is_array($_FILES['image']) && !empty($_FILES['image']['name'])) {
-            $uploadDir = __DIR__ . '/../public/uploads/especes/';
-            if (!is_dir($uploadDir)) {
-                @mkdir($uploadDir, 0777, true);
-            }
-
-            $originalName = $_FILES['image']['name'];
-            $tmpName = $_FILES['image']['tmp_name'];
-            $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
-
-            $allowed = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
-            if (in_array($ext, $allowed, true) && is_uploaded_file($tmpName)) {
-                $imageFilename = uniqid('espece_', true) . '.' . $ext;
-                move_uploaded_file($tmpName, $uploadDir . $imageFilename);
-            }
-        }
-
-        $especeModel->update([
-            ':nom' => $_POST['nom'],
-            ':description' => $_POST['description'],
-            ':image' => $imageFilename,
-            ':id' => $_GET['id']
-        ]);
-
-        header('Location: index.php?action=especeListe');
-        exit;
+    public function liste()
+    {
+        $especes = $this->especeModel->getAll();
+        require __DIR__ . "/../views/especes/liste.php";
     }
 
-    require __DIR__ . "/../views/especes/modifier.php";
-}
+    public function detail()
+    {
+        $espece = $this->especeModel->getById((int) $_GET['id']);
+        require __DIR__ . "/../views/especes/detail.php";
+    }
 
-function actionEspeceSupprimer() {
-    $pdo = getConnexion();
-    (new Espece($pdo))->delete((int) $_GET['id']);
-    header('Location: index.php?action=especeListe');
+    public function ajouter()
+    {
+        $this->verifierAdmin();
 
-    exit;
+        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+            $this->especeModel->create([
+                ':nom'         => $_POST['nom'],
+                ':description' => $_POST['description'],
+                ':image'       => $this->uploadImage('especes', 'espece')
+            ]);
+            $this->redirection('especeListe');
+        }
+        require __DIR__ . "/../views/especes/ajouter.php";
+    }
+
+    public function modifier()
+    {
+        $this->verifierAdmin();
+        $id = (int) $_GET['id'];
+        $espece = $this->especeModel->getById($id);
+
+        if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+            $this->especeModel->update([
+                ':nom'         => $_POST['nom'],
+                ':description' => $_POST['description'],
+                ':image'       => $this->uploadImage('especes', 'espece', $espece['image']),
+                ':id'          => $id
+            ]);
+            $this->redirection('especeListe');
+        }
+        require __DIR__ . "/../views/especes/modifier.php";
+    }
+
+    public function supprimer()
+    {
+        $this->verifierAdmin();
+        $this->especeModel->delete((int) $_GET['id']);
+        $this->redirection('especeListe');
+    }
 }
-?>

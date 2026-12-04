@@ -1,4 +1,4 @@
-﻿<?php $pageTitle = 'Modifier un vaisseau'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Modifier un vaisseau'; require __DIR__ . '/../layout_header.php'; ?>
 <h1>Modifier <?= $vaisseau['nom'] ?></h1>
 <form method="POST" action="index.php?action=vaisseauModifier&id=<?= $vaisseau['id_vaisseau'] ?>" enctype="multipart/form-data">
     <label>Nom : <input type="text" name="nom" value="<?= $vaisseau['nom'] ?>" required></label><br>

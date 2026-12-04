@@ -1,4 +1,4 @@
-﻿<?php $pageTitle = 'Accueil'; require __DIR__ . '/layout_header.php'; ?>
+<?php $pageTitle = 'Accueil'; require __DIR__ . '/layout_header.php'; ?>
 
 <section class="home-cards">
     <article class="card">

@@ -1,4 +1,4 @@
-﻿<?php $pageTitle = 'Ajouter un personnage'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Ajouter un personnage'; require __DIR__ . '/../layout_header.php'; ?>
 <h1>Ajouter un personnage</h1>
 <form method="POST" action="?action=personnageAjouter" enctype="multipart/form-data">
 

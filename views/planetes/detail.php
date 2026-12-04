@@ -1,4 +1,4 @@
-﻿<?php $pageTitle = 'Détails de la planète'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Détails de la planète'; require __DIR__ . '/../layout_header.php'; ?>
 <h1><?= $planete['nom'] ?></h1>
 
 <?php if (!empty($planete['image'])): ?>

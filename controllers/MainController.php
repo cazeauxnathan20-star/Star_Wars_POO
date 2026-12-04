@@ -1,15 +1,17 @@
 <?php
-require_once __DIR__ . "/../config/database.php";
+require_once __DIR__ . "/Controller.php";
 require_once __DIR__ . "/../models/Film.php";
 require_once __DIR__ . "/../models/Personnage.php";
 
-class MainController
+class MainController extends Controller
 {
-    public function index(): void
+    public function index()
     {
-        $pdo = getConnexion();
-        $films = (new Film($pdo))->getAll();
-        $personnages = (new Personnage($pdo))->getAll();
+        $filmModel = new Film($this->pdo);
+        $personnageModel = new Personnage($this->pdo);
+
+        $films = $filmModel->getAll();
+        $personnages = $personnageModel->getAll();
 
         require __DIR__ . "/../views/index.php";
     }

@@ -1,12 +1,13 @@
-﻿<?php $pageTitle = 'Utilisateurs Star Wars'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Utilisateurs Star Wars'; require __DIR__ . '/../layout_header.php'; ?>
 <h1>Utilisateurs</h1>
 <a href="index.php?action=utilisateurAjouter">Ajouter un utilisateur</a>
 <table border="1">
-<tr><th>Pseudo</th><th>Email</th><th>Actions</th></tr>
+<tr><th>Pseudo</th><th>Email</th><th>Rôle</th><th>Actions</th></tr>
 <?php foreach ($utilisateurs as $u): ?>
 <tr>
-    <td><?= $u['pseudo'] ?></td>
-    <td><?= $u['email'] ?></td>
+    <td><?= htmlspecialchars($u['pseudo']) ?></td>
+    <td><?= htmlspecialchars($u['email']) ?></td>
+    <td><?= $u['role'] ?></td>
     <td>
         <a href="index.php?action=utilisateurDetail&id=<?= $u['id_user'] ?>">Voir</a>
         <a href="index.php?action=utilisateurModifier&id=<?= $u['id_user'] ?>">Modifier</a>

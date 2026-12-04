@@ -1,4 +1,4 @@
-﻿<?php $pageTitle = "Détails de l'espèce"; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = "Détails de l'espèce"; require __DIR__ . '/../layout_header.php'; ?>
 <h1><?= $espece['nom'] ?></h1>
 
 <?php if (!empty($espece['image'])): ?>

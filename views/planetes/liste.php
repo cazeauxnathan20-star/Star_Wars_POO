@@ -1,6 +1,6 @@
-﻿<?php $pageTitle = 'Planètes Star Wars'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Planètes Star Wars'; require __DIR__ . '/../layout_header.php'; ?>
 <h1>Planètes Star Wars</h1>
-<a href="?action=planeteAjouter"> Ajouter une planète</a>
+<?php if ($estAdmin): ?><a href="?action=planeteAjouter"> Ajouter une planète</a><?php endif; ?>
 <table border="1">
 <tr><th>Nom</th><th>Climat</th><th>Population</th><th>Actions</th></tr>
 <?php foreach ($planetes as $pl): ?>
@@ -13,8 +13,8 @@
             <img src="public/uploads/planetes/<?= htmlspecialchars($pl['image']) ?>" alt="<?= htmlspecialchars($pl['nom']) ?>" style="width:50px; height:50px; object-fit:cover; border-radius:8px; margin-right:0.5rem; vertical-align:middle;" />
         <?php endif; ?>
         <a href="?action=planeteDetail&id=<?= $pl['id_planete'] ?>">Voir</a>
-        <a href="?action=planeteModifier&id=<?= $pl['id_planete'] ?>">Modifier</a>
-<a href="?action=planeteSupprimer&id=<?= $pl['id_planete'] ?>" onclick="return confirm('Tu es sûr ?')">Supprimer</a>
+        <?php if ($estAdmin): ?><a href="?action=planeteModifier&id=<?= $pl['id_planete'] ?>">Modifier</a><?php endif; ?>
+<?php if ($estAdmin): ?><a href="?action=planeteSupprimer&id=<?= $pl['id_planete'] ?>" onclick="return confirm('Tu es sûr ?')">Supprimer</a><?php endif; ?>
     </td>
 </tr>
 

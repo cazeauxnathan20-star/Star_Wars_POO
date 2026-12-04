@@ -1,4 +1,4 @@
-﻿<?php $pageTitle = 'Modifier un film'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Modifier un film'; require __DIR__ . '/../layout_header.php'; ?>
 <h1>Modifier <?= $film['titre'] ?></h1>
 <form method="POST" action="index.php?action=filmModifier&id=<?= $film['id_film'] ?>">
     <label>Titre : <input type="text" name="titre" value="<?= $film['titre'] ?>" required></label><br>

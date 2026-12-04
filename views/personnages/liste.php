@@ -1,9 +1,8 @@
-﻿<?php $pageTitle = 'Personnages Star Wars'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Personnages Star Wars'; require __DIR__ . '/../layout_header.php'; ?>
 
 
 <h1>Personnages Star Wars</h1>
 
-<!-- Barre de recherche -->
 <form method="GET" style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
     <input type="hidden" name="action" value="personnageListe">
     <input type="text" name="search" placeholder="Rechercher..." value="<?= htmlspecialchars($searchTerm, ENT_QUOTES, 'UTF-8') ?>" style="padding: 0.75rem; border-radius: 8px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text); flex: 1;">
@@ -29,9 +28,9 @@
 
                 <div style="display:flex; flex-direction:column; gap:0.25rem;">
                     <a href="index.php?action=personnageDetail&id=<?= $p['id_personnage'] ?>">Voir</a>
-                    <a href="index.php?action=personnageModifier&id=<?= $p['id_personnage'] ?>">Modifier</a>
+                    <?php if ($estAdmin): ?><a href="index.php?action=personnageModifier&id=<?= $p['id_personnage'] ?>">Modifier</a><?php endif; ?>
 
-            <a href="index.php?action=personnageSupprimer&id=<?= $p['id_personnage'] ?>" onclick="return confirm('Tu es sûr ?')">Supprimer</a>
+            <?php if ($estAdmin): ?><a href="index.php?action=personnageSupprimer&id=<?= $p['id_personnage'] ?>" onclick="return confirm('Tu es sûr ?')">Supprimer</a><?php endif; ?>
         </td>
     </tr>
     <?php endforeach; ?>
@@ -44,7 +43,7 @@
 </table>
 </div>
 
-<a href="index.php?action=personnageAjouter" class="button button--primary" style="display: inline-block; margin-top: 1.5rem;">+ Ajouter un personnage</a>
+<?php if ($estAdmin): ?><a href="index.php?action=personnageAjouter" class="button button--primary" style="display: inline-block; margin-top: 1.5rem;">+ Ajouter un personnage</a><?php endif; ?>
 
 <?php require __DIR__ . '/../layout_footer.php'; ?>
 

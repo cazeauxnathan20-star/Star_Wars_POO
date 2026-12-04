@@ -1,4 +1,4 @@
-﻿<?php $pageTitle = 'Ajouter une espèce'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Ajouter une espèce'; require __DIR__ . '/../layout_header.php'; ?>
 <h1>Ajouter une espèce</h1>
 <form method="POST" action="?action=especeAjouter" enctype="multipart/form-data">
     <label>Nom : <input type="text" name="nom" required></label><br>

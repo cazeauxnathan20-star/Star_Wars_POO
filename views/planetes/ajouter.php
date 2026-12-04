@@ -1,4 +1,4 @@
-﻿<?php $pageTitle = 'Ajouter une planète'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Ajouter une planète'; require __DIR__ . '/../layout_header.php'; ?>
 <h1>Ajouter une planète</h1>
 <form method="POST" action="?action=planeteAjouter" enctype="multipart/form-data">
     <label>Nom : <input type="text" name="nom" required></label><br>

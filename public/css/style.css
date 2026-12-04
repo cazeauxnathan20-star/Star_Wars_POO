@@ -27,15 +27,58 @@ html, body {
     margin: 0;
     min-height: 100%;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: #2e2e2e;
     color: var(--text);
 }
 
+/* Fond spatial : étoiles + nébuleuses générées en CSS (net à toutes les résolutions) */
+html {
+    background-color: #000;
+    background:
+        radial-gradient(circle at 163px 28px, #f5f7ff 0 0.5px, transparent 1.1px) 0 0 / 211px 211px,
+        radial-gradient(circle at 62px 57px, #ffffff 0 0.5px, transparent 1.1px) 0 0 / 211px 211px,
+        radial-gradient(circle at 173px 189px, #ffffff 0 0.8px, transparent 1.4px) 0 0 / 211px 211px,
+        radial-gradient(circle at 151px 108px, #ffffff 0 0.5px, transparent 1.1px) 0 0 / 211px 211px,
+        radial-gradient(circle at 55px 59px, #ffffff 0 0.7px, transparent 1.3px) 0 0 / 211px 211px,
+        radial-gradient(circle at 143px 50px, #e8eeff 0 0.7px, transparent 1.3px) 0 0 / 211px 211px,
+        radial-gradient(circle at 139px 107px, #e8eeff 0 0.6px, transparent 1.2px) 0 0 / 211px 211px,
+        radial-gradient(circle at 71px 207px, #ffffff 0 0.8px, transparent 1.4px) 0 0 / 211px 211px,
+        radial-gradient(circle at 178px 108px, #ffffff 0 0.6px, transparent 1.2px) 0 0 / 211px 211px,
+        radial-gradient(circle at 55px 195px, #ffffff 0 0.6px, transparent 1.2px) 0 0 / 211px 211px,
+        radial-gradient(circle at 97px 24px, #f5f7ff 0 0.6px, transparent 1.2px) 0 0 / 211px 211px,
+        radial-gradient(circle at 154px 67px, #e8eeff 0 0.7px, transparent 1.3px) 0 0 / 211px 211px,
+        radial-gradient(circle at 117px 137px, #f5f7ff 0 0.5px, transparent 1.1px) 0 0 / 211px 211px,
+        radial-gradient(circle at 20px 141px, #e8eeff 0 0.6px, transparent 1.2px) 0 0 / 211px 211px,
+        radial-gradient(circle at 316px 185px, #e8eeff 0 0.9px, transparent 1.5px) 0 0 / 347px 347px,
+        radial-gradient(circle at 35px 23px, #f5f7ff 0 1.0px, transparent 1.6px) 0 0 / 347px 347px,
+        radial-gradient(circle at 40px 119px, #f5f7ff 0 1.0px, transparent 1.6px) 0 0 / 347px 347px,
+        radial-gradient(circle at 142px 232px, #f5f7ff 0 1.0px, transparent 1.6px) 0 0 / 347px 347px,
+        radial-gradient(circle at 83px 189px, #e8eeff 0 0.8px, transparent 1.4px) 0 0 / 347px 347px,
+        radial-gradient(circle at 136px 331px, #e8eeff 0 0.7px, transparent 1.3px) 0 0 / 347px 347px,
+        radial-gradient(circle at 87px 273px, #ffffff 0 1.0px, transparent 1.6px) 0 0 / 347px 347px,
+        radial-gradient(circle at 236px 194px, #e8eeff 0 0.8px, transparent 1.4px) 0 0 / 347px 347px,
+        radial-gradient(circle at 285px 112px, #ffffff 0 1.0px, transparent 1.6px) 0 0 / 347px 347px,
+        radial-gradient(circle at 117px 16px, #f5f7ff 0 1.0px, transparent 1.6px) 0 0 / 347px 347px,
+        radial-gradient(circle at 274px 67px, #ffffff 0 1.1px, transparent 1.7px) 0 0 / 523px 523px,
+        radial-gradient(circle at 217px 511px, #bcd4ff 0 1.2px, transparent 1.8px) 0 0 / 523px 523px,
+        radial-gradient(circle at 146px 271px, #ffffff 0 1.1px, transparent 1.7px) 0 0 / 523px 523px,
+        radial-gradient(circle at 438px 408px, #fff4d6 0 1.1px, transparent 1.7px) 0 0 / 523px 523px,
+        radial-gradient(circle at 521px 505px, #cfe0ff 0 1.0px, transparent 1.6px) 0 0 / 523px 523px,
+        radial-gradient(circle at 112px 156px, #bcd4ff 0 1.3px, transparent 1.9px) 0 0 / 523px 523px,
+        radial-gradient(circle at 65px 394px, #bcd4ff 0 1.2px, transparent 1.8px) 0 0 / 523px 523px,
+        radial-gradient(circle at 257px 11px, #cfe0ff 0 1.3px, transparent 1.9px) 0 0 / 523px 523px,
+        radial-gradient(circle at 698px 549px, #ffffff 0 1.8px, transparent 2.4px) 0 0 / 811px 811px,
+        radial-gradient(circle at 114px 300px, #bcd4ff 0 1.6px, transparent 2.2px) 0 0 / 811px 811px,
+        radial-gradient(circle at 3px 739px, #ffffff 0 1.8px, transparent 2.4px) 0 0 / 811px 811px,
+        radial-gradient(circle at 512px 780px, #cfe0ff 0 1.5px, transparent 2.1px) 0 0 / 811px 811px,
+        radial-gradient(ellipse 60% 45% at 18% 25%, rgba(88, 52, 170, 0.30), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 82% 70%, rgba(30, 90, 170, 0.28), transparent 70%),
+        radial-gradient(ellipse 40% 30% at 65% 15%, rgba(170, 60, 110, 0.16), transparent 70%),
+        radial-gradient(ellipse 120% 80% at 50% 50%, #070a18, #000 75%);
+    background-attachment: fixed;
+}
 
 body {
-    background-image: url("https://img.pikbest.com/best/video_preview_img/2310/9568104-6523e6d39bbe2.jpg!w700wp");
-    background-size: 30%;
-    background-position: center;
+    background: transparent;
 }
 
 .container {
@@ -420,9 +463,6 @@ a:hover {
    ----------------------------- */
 
 /* Superposition énergie + grille fine (performance friendly) */
-html {
-    background: var(--bg);
-}
 
 
 /* Ajout scanlines via ::after pour rester compatible avec le layer existant */
@@ -623,8 +663,7 @@ body::after {
         rgba(245, 182, 66, 0.0) 9px
     );
 
-    filter: blur(1px);
-    opacity: 0.16;
+    opacity: 0.10;
     animation: sw-ray 16s ease-in-out infinite;
 }
 

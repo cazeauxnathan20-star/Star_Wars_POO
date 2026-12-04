@@ -9,7 +9,7 @@ class Commentaire
         $this->pdo = $pdo;
     }
 
-    public function getAll(): array
+    public function getAll()
     {
         $sql = "SELECT c.*, u.pseudo, p.nom, p.prenom
                 FROM commentaire c
@@ -18,7 +18,7 @@ class Commentaire
         return $this->pdo->query($sql)->fetchAll();
     }
 
-    public function create(array $data): void
+    public function create(array $data)
     {
         $statement = $this->pdo->prepare(
             "INSERT INTO commentaire (contenu, id_user, id_personnage)
@@ -27,7 +27,7 @@ class Commentaire
         $statement->execute($data);
     }
 
-    public function delete(int $id): void
+    public function delete(int $id)
     {
         $statement = $this->pdo->prepare("DELETE FROM commentaire WHERE id_commentaire = :id");
         $statement->execute([':id' => $id]);

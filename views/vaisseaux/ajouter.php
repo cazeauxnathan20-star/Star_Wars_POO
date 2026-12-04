@@ -1,4 +1,4 @@
-﻿<?php $pageTitle = 'Ajouter un vaisseau'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Ajouter un vaisseau'; require __DIR__ . '/../layout_header.php'; ?>
 <h1>Ajouter un vaisseau</h1>
 <form method="POST" action="index.php?action=vaisseauAjouter" enctype="multipart/form-data">
     <label>Nom : <input type="text" name="nom" required></label><br>

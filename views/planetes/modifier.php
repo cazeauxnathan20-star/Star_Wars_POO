@@ -1,4 +1,4 @@
-﻿<?php $pageTitle = 'Modifier une planète'; require __DIR__ . '/../layout_header.php'; ?>
+<?php $pageTitle = 'Modifier une planète'; require __DIR__ . '/../layout_header.php'; ?>
 <h1>Modifier <?= $planete['nom'] ?></h1>
 <form method="POST" action="?action=planeteModifier&id=<?= $planete['id_planete'] ?>" enctype="multipart/form-data">
     <label>Nom : <input type="text" name="nom" value="<?= $planete['nom'] ?>" required></label><br>

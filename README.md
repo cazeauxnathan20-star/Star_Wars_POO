@@ -47,7 +47,7 @@ Application web en PHP qui permet de gérer un univers Star Wars : films, person
 4. Vérifier les paramètres de connexion dans `config/database.php` (hôte, port, utilisateur, mot de passe). Par défaut : `localhost`, port `3307`, utilisateur `root`, sans mot de passe.
 5. Ouvrir le site dans le navigateur :
    ```
-   http://localhost/Star_Wars_POO/
+   http://localhost/star-wars-mvc-poo/
    ```
 
 ## Utilisation

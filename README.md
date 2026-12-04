@@ -1,4 +1,4 @@
-# # Star Wars – MVC en PHP orienté objet
+# Star Wars – MVC en PHP orienté objet
 
 Application web en PHP qui permet de gérer un univers Star Wars : films, personnages, vaisseaux, planètes, espèces et affiliations. Le projet suit l'architecture **MVC** (Modèle – Vue – Contrôleur) et utilise la **programmation orientée objet**.
 

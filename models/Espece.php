@@ -1,47 +1,49 @@
 <?php
 
-class Espece
+class Espece extends Entity
 {
-    private PDO $pdo;
+    private $idEspece;
+    private $nom;
+    private $description;
+    private $image;
 
-    public function __construct(PDO $pdo)
+    public function getIdEspece()
     {
-        $this->pdo = $pdo;
+        return $this->idEspece;
     }
 
-    public function getAll()
+    public function setIdEspece($idEspece)
     {
-        return $this->pdo->query("SELECT * FROM espece")->fetchAll();
+        $this->idEspece = $idEspece;
     }
 
-    public function getById(int $id)
+    public function getNom()
     {
-        $statement = $this->pdo->prepare("SELECT * FROM espece WHERE id_espece = :id");
-        $statement->execute([':id' => $id]);
-        return $statement->fetch();
+        return $this->nom;
     }
 
-    public function create(array $data)
+    public function setNom($nom)
     {
-        $statement = $this->pdo->prepare(
-            "INSERT INTO espece (nom, description, image)
-             VALUES (:nom, :description, :image)"
-        );
-        $statement->execute($data);
+        $this->nom = $nom;
     }
 
-    public function update(array $data)
+    public function getDescription()
     {
-        $statement = $this->pdo->prepare(
-            "UPDATE espece SET nom = :nom, description = :description, image = :image
-             WHERE id_espece = :id"
-        );
-        $statement->execute($data);
+        return $this->description;
     }
 
-    public function delete(int $id)
+    public function setDescription($description)
     {
-        $statement = $this->pdo->prepare("DELETE FROM espece WHERE id_espece = :id");
-        $statement->execute([':id' => $id]);
+        $this->description = $description;
+    }
+
+    public function getImage()
+    {
+        return $this->image;
+    }
+
+    public function setImage($image)
+    {
+        $this->image = $image;
     }
 }

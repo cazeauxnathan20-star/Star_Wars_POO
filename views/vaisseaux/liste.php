@@ -5,16 +5,16 @@
 <tr><th>Nom</th><th>Type</th><th>Capacité</th><th>Actions</th></tr>
 <?php foreach ($vaisseaux as $v): ?>
 <tr>
-    <td><?= $v['nom'] ?></td>
-    <td><?= $v['type'] ?></td>
-    <td><?= $v['capacite'] ?></td>
+    <td><?= $v->getNom() ?></td>
+    <td><?= $v->getType() ?></td>
+    <td><?= $v->getCapacite() ?></td>
     <td>
-        <?php if (!empty($v['image'])): ?>
-            <img src="public/uploads/vaisseaux/<?= htmlspecialchars($v['image']) ?>" alt="<?= htmlspecialchars($v['nom']) ?>" style="width:50px; height:50px; object-fit:cover; border-radius:8px; margin-right:0.5rem; vertical-align:middle;" />
+        <?php if (!empty($v->getImage())): ?>
+            <img src="public/uploads/vaisseaux/<?= htmlspecialchars($v->getImage()) ?>" alt="<?= htmlspecialchars($v->getNom()) ?>" style="width:50px; height:50px; object-fit:cover; border-radius:8px; margin-right:0.5rem; vertical-align:middle;" />
         <?php endif; ?>
-        <a href="index.php?action=vaisseauDetail&id=<?= $v['id_vaisseau'] ?>">Voir</a>
-        <?php if ($estAdmin): ?><a href="index.php?action=vaisseauModifier&id=<?= $v['id_vaisseau'] ?>">Modifier</a><?php endif; ?>
-        <?php if ($estAdmin): ?><a href="index.php?action=vaisseauSupprimer&id=<?= $v['id_vaisseau'] ?>" onclick="return confirm('Sûr ?')">Supprimer</a><?php endif; ?>
+        <a href="index.php?action=vaisseauDetail&id=<?= $v->getIdVaisseau() ?>">Voir</a>
+        <?php if ($estAdmin): ?><a href="index.php?action=vaisseauModifier&id=<?= $v->getIdVaisseau() ?>">Modifier</a><?php endif; ?>
+        <?php if ($estAdmin): ?><a href="index.php?action=vaisseauSupprimer&id=<?= $v->getIdVaisseau() ?>" onclick="return confirm('Sûr ?')">Supprimer</a><?php endif; ?>
     </td>
 </tr>
 

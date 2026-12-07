@@ -5,10 +5,10 @@
 <tr><th>Utilisateur</th><th>Personnage</th><th>Actions</th></tr>
 <?php foreach ($favoris as $f): ?>
 <tr>
-    <td><?= htmlspecialchars($f['pseudo']) ?></td>
-    <td><?= htmlspecialchars($f['prenom'] . ' ' . $f['nom']) ?></td>
+    <td><?= htmlspecialchars($f->getPseudo()) ?></td>
+    <td><?= htmlspecialchars($f->getPrenom() . ' ' . $f->getNom()) ?></td>
     <td>
-        <a href="index.php?action=favoriSupprimer&id_user=<?= $f['id_user'] ?>&id_personnage=<?= $f['id_personnage'] ?>" onclick="return confirm('Retirer ce favori ?')">Retirer</a>
+        <a href="index.php?action=favoriSupprimer&id_user=<?= $f->getIdUser() ?>&id_personnage=<?= $f->getIdPersonnage() ?>" onclick="return confirm('Retirer ce favori ?')">Retirer</a>
     </td>
 </tr>
 <?php endforeach; ?>

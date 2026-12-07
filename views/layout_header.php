@@ -1,7 +1,3 @@
-<?php
-$estConnecte = isset($_SESSION['utilisateur']);
-$estAdmin = $estConnecte && $_SESSION['utilisateur']['role'] == 'admin';
-?>
 <!DOCTYPE html>
 
 <html lang="fr">
@@ -31,7 +27,7 @@ $estAdmin = $estConnecte && $_SESSION['utilisateur']['role'] == 'admin';
 
                         <p style="margin: 0.5rem 0 0; color: var(--muted);">
                             <?php if ($estConnecte): ?>
-                                Connecté : <strong><?= htmlspecialchars($_SESSION['utilisateur']['pseudo']) ?></strong>
+                                Connecté : <strong><?= htmlspecialchars($pseudoConnecte) ?></strong>
                                 <?php if ($estAdmin): ?>(admin)<?php endif; ?>
                                 - <a href="index.php?action=deconnexion">Déconnexion</a>
                             <?php else: ?>

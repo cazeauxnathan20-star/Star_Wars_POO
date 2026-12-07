@@ -1,27 +1,27 @@
 <?php
-require_once __DIR__ . "/Controller.php";
-require_once __DIR__ . "/../models/Espece.php";
 
 class EspeceController extends Controller
 {
-    private $especeModel;
+    private $especeManager;
 
     public function __construct()
     {
-        parent::__construct();
-        $this->especeModel = new Espece($this->pdo);
+        $this->especeManager = new EspeceManager();
     }
 
     public function liste()
     {
-        $especes = $this->especeModel->getAll();
-        require __DIR__ . "/../views/especes/liste.php";
+        $especes = $this->especeManager->getAll();
+        $this->afficher('especes/liste', ['especes' => $especes]);
     }
 
     public function detail()
     {
-        $espece = $this->especeModel->getById((int) $_GET['id']);
-        require __DIR__ . "/../views/especes/detail.php";
+        $espece = $this->especeManager->getById((int) ($_GET['id'] ?? 0));
+        if (!$espece) {
+            $this->pageIntrouvable();
+        }
+        $this->afficher('especes/detail', ['espece' => $espece]);
     }
 
     public function ajouter()
@@ -29,38 +29,44 @@ class EspeceController extends Controller
         $this->verifierAdmin();
 
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $this->especeModel->create([
-                ':nom'         => $_POST['nom'],
-                ':description' => $_POST['description'],
-                ':image'       => $this->uploadImage('especes', 'espece')
-            ]);
+            $espece = new Espece();
+            $this->remplirEspece($espece);
+            $this->especeManager->create($espece);
             $this->redirection('especeListe');
         }
-        require __DIR__ . "/../views/especes/ajouter.php";
+
+        $this->afficher('especes/ajouter');
     }
 
     public function modifier()
     {
         $this->verifierAdmin();
-        $id = (int) $_GET['id'];
-        $espece = $this->especeModel->getById($id);
+
+        $espece = $this->especeManager->getById((int) ($_GET['id'] ?? 0));
+        if (!$espece) {
+            $this->pageIntrouvable();
+        }
 
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $this->especeModel->update([
-                ':nom'         => $_POST['nom'],
-                ':description' => $_POST['description'],
-                ':image'       => $this->uploadImage('especes', 'espece', $espece['image']),
-                ':id'          => $id
-            ]);
+            $this->remplirEspece($espece);
+            $this->especeManager->update($espece);
             $this->redirection('especeListe');
         }
-        require __DIR__ . "/../views/especes/modifier.php";
+
+        $this->afficher('especes/modifier', ['espece' => $espece]);
     }
 
     public function supprimer()
     {
         $this->verifierAdmin();
-        $this->especeModel->delete((int) $_GET['id']);
+        $this->especeManager->delete((int) ($_GET['id'] ?? 0));
         $this->redirection('especeListe');
+    }
+
+    private function remplirEspece(Espece $espece)
+    {
+        $espece->setNom($this->champ('nom'));
+        $espece->setDescription($this->champ('description'));
+        $espece->setImage($this->uploadImage('especes', 'espece', $espece->getImage()));
     }
 }

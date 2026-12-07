@@ -5,12 +5,12 @@
 <tr><th>Nom</th><th>Description</th><th>Actions</th></tr>
 <?php foreach ($especes as $e): ?>
 <tr>
-    <td><?= $e['nom'] ?></td>
-    <td><?= $e['description'] ?></td>
+    <td><?= $e->getNom() ?></td>
+    <td><?= $e->getDescription() ?></td>
     <td>
-        <a href="index.php?action=especeDetail&id=<?= $e['id_espece'] ?>">Voir</a>
-        <?php if ($estAdmin): ?><a href="index.php?action=especeModifier&id=<?= $e['id_espece'] ?>">Modifier</a><?php endif; ?>
-        <?php if ($estAdmin): ?><a href="index.php?action=especeSupprimer&id=<?= $e['id_espece'] ?>" onclick="return confirm('Tu es sûr ?')">Supprimer</a><?php endif; ?>
+        <a href="index.php?action=especeDetail&id=<?= $e->getIdEspece() ?>">Voir</a>
+        <?php if ($estAdmin): ?><a href="index.php?action=especeModifier&id=<?= $e->getIdEspece() ?>">Modifier</a><?php endif; ?>
+        <?php if ($estAdmin): ?><a href="index.php?action=especeSupprimer&id=<?= $e->getIdEspece() ?>" onclick="return confirm('Tu es sûr ?')">Supprimer</a><?php endif; ?>
     </td>
 </tr>
 <?php endforeach; ?>

@@ -1,4 +1,3 @@
-/* Cartes Star Wars (plus “laser”, sans effet vert) */
 
 .sw-entity-card {
   position: relative;
@@ -69,11 +68,9 @@
   color: rgba(211, 155, 159, 0.95);
 }
 
-/* Réduit sur mobile */
 @media (max-width: 640px) {
   .sw-entity-body {
     padding: 0.85rem;
   }
 }
-
 

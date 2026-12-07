@@ -1,16 +1,12 @@
 <?php
-require_once __DIR__ . "/Controller.php";
-require_once __DIR__ . "/../models/Favori.php";
-require_once __DIR__ . "/../models/Personnage.php";
 
 class FavoriController extends Controller
 {
-    private $favoriModel;
+    private $favoriManager;
 
     public function __construct()
     {
-        parent::__construct();
-        $this->favoriModel = new Favori($this->pdo);
+        $this->favoriManager = new FavoriManager();
     }
 
     public function liste()
@@ -18,12 +14,12 @@ class FavoriController extends Controller
         $this->verifierConnexion();
 
         if ($this->estAdmin()) {
-            $favoris = $this->favoriModel->getAll();
+            $favoris = $this->favoriManager->getAll();
         } else {
-            $favoris = $this->favoriModel->getByUtilisateur($_SESSION['utilisateur']['id_user']);
+            $favoris = $this->favoriManager->getByUtilisateur($this->getIdUtilisateurConnecte());
         }
 
-        require __DIR__ . "/../views/favoris/liste.php";
+        $this->afficher('favoris/liste', ['favoris' => $favoris]);
     }
 
     public function ajouter()
@@ -31,22 +27,18 @@ class FavoriController extends Controller
         $this->verifierConnexion();
 
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $idUser = $_SESSION['utilisateur']['id_user'];
-            $idPersonnage = (int) $_POST['id_personnage'];
+            $favori = new Favori();
+            $favori->setIdUser($this->getIdUtilisateurConnecte());
+            $favori->setIdPersonnage((int) $_POST['id_personnage']);
 
-            if (!$this->favoriModel->existe($idUser, $idPersonnage)) {
-                $this->favoriModel->create([
-                    ':id_user'       => $idUser,
-                    ':id_personnage' => $idPersonnage
-                ]);
+            if (!$this->favoriManager->existe($favori->getIdUser(), $favori->getIdPersonnage())) {
+                $this->favoriManager->create($favori);
             }
             $this->redirection('favoriListe');
         }
 
-        $personnageModel = new Personnage($this->pdo);
-        $personnages = $personnageModel->getAll();
-
-        require __DIR__ . "/../views/favoris/ajouter.php";
+        $personnageManager = new PersonnageManager();
+        $this->afficher('favoris/ajouter', ['personnages' => $personnageManager->getAll()]);
     }
 
     public function supprimer()
@@ -54,11 +46,11 @@ class FavoriController extends Controller
         $this->verifierConnexion();
         $idUser = (int) $_GET['id_user'];
 
-        if ($idUser != $_SESSION['utilisateur']['id_user']) {
+        if ($idUser != $this->getIdUtilisateurConnecte()) {
             $this->verifierAdmin();
         }
 
-        $this->favoriModel->delete($idUser, (int) $_GET['id_personnage']);
+        $this->favoriManager->delete($idUser, (int) $_GET['id_personnage']);
         $this->redirection('favoriListe');
     }
 }

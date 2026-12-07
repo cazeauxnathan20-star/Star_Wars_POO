@@ -5,11 +5,11 @@
 <tr><th>Nom</th><th>Actions</th></tr>
 <?php foreach ($affiliations as $a): ?>
 <tr>
-    <td><?= $a['nom'] ?></td>
+    <td><?= $a->getNom() ?></td>
     <td>
-        <a href="?action=affiliationDetail&id=<?= $a['id_affiliation'] ?>">Voir</a>
-        <?php if ($estAdmin): ?><a href="?action=affiliationModifier&id=<?= $a['id_affiliation'] ?>">Modifier</a><?php endif; ?>
-        <?php if ($estAdmin): ?><a href="?action=affiliationSupprimer&id=<?= $a['id_affiliation'] ?>" onclick="return confirm('Tu es sûr ?')">Supprimer</a><?php endif; ?>
+        <a href="?action=affiliationDetail&id=<?= $a->getIdAffiliation() ?>">Voir</a>
+        <?php if ($estAdmin): ?><a href="?action=affiliationModifier&id=<?= $a->getIdAffiliation() ?>">Modifier</a><?php endif; ?>
+        <?php if ($estAdmin): ?><a href="?action=affiliationSupprimer&id=<?= $a->getIdAffiliation() ?>" onclick="return confirm('Tu es sûr ?')">Supprimer</a><?php endif; ?>
     </td>
 </tr>
 <?php endforeach; ?>

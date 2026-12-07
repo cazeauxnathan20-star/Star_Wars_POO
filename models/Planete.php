@@ -1,48 +1,60 @@
 <?php
 
-class Planete
+class Planete extends Entity
 {
-    private PDO $pdo;
+    private $idPlanete;
+    private $nom;
+    private $climat;
+    private $population;
+    private $image;
 
-    public function __construct(PDO $pdo)
+    public function getIdPlanete()
     {
-        $this->pdo = $pdo;
+        return $this->idPlanete;
     }
 
-    public function getAll()
+    public function setIdPlanete($idPlanete)
     {
-        return $this->pdo->query("SELECT * FROM planete")->fetchAll();
+        $this->idPlanete = $idPlanete;
     }
 
-    public function getById(int $id)
+    public function getNom()
     {
-        $statement = $this->pdo->prepare("SELECT * FROM planete WHERE id_planete = :id");
-        $statement->execute([':id' => $id]);
-        return $statement->fetch();
+        return $this->nom;
     }
 
-    public function create(array $data)
+    public function setNom($nom)
     {
-        $statement = $this->pdo->prepare(
-            "INSERT INTO planete (nom, climat, population, image)
-             VALUES (:nom, :climat, :population, :image)"
-        );
-        $statement->execute($data);
+        $this->nom = $nom;
     }
 
-    public function update(array $data)
+    public function getClimat()
     {
-        $statement = $this->pdo->prepare(
-            "UPDATE planete
-             SET nom = :nom, climat = :climat, population = :population, image = :image
-             WHERE id_planete = :id"
-        );
-        $statement->execute($data);
+        return $this->climat;
     }
 
-    public function delete(int $id)
+    public function setClimat($climat)
     {
-        $statement = $this->pdo->prepare("DELETE FROM planete WHERE id_planete = :id");
-        $statement->execute([':id' => $id]);
+        $this->climat = $climat;
+    }
+
+    public function getPopulation()
+    {
+        return $this->population;
+    }
+
+    public function setPopulation($population)
+    {
+        $this->population = $population;
+    }
+
+    public function getImage()
+    {
+        return $this->image;
+    }
+
+    public function setImage($image)
+    {
+        $this->image = $image;
     }
 }

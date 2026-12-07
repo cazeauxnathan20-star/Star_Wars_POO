@@ -1,62 +1,61 @@
 <?php
 
-class Favori
+class Favori extends Entity
 {
-    private PDO $pdo;
+    private $idUser;
+    private $idPersonnage;
 
-    public function __construct(PDO $pdo)
+    private $pseudo;
+    private $nom;
+    private $prenom;
+
+    public function getIdUser()
     {
-        $this->pdo = $pdo;
+        return $this->idUser;
     }
 
-    public function getAll()
+    public function setIdUser($idUser)
     {
-        $sql = "SELECT f.*, u.pseudo, p.nom, p.prenom
-                FROM favori f
-                JOIN utilisateur u ON f.id_user = u.id_user
-                JOIN personnage p ON f.id_personnage = p.id_personnage";
-        return $this->pdo->query($sql)->fetchAll();
+        $this->idUser = $idUser;
     }
 
-    public function getByUtilisateur(int $idUser)
+    public function getIdPersonnage()
     {
-        $statement = $this->pdo->prepare(
-            "SELECT f.*, u.pseudo, p.nom, p.prenom
-             FROM favori f
-             JOIN utilisateur u ON f.id_user = u.id_user
-             JOIN personnage p ON f.id_personnage = p.id_personnage
-             WHERE f.id_user = :id_user"
-        );
-        $statement->execute([':id_user' => $idUser]);
-        return $statement->fetchAll();
+        return $this->idPersonnage;
     }
 
-    public function existe(int $idUser, int $idPersonnage)
+    public function setIdPersonnage($idPersonnage)
     {
-        $statement = $this->pdo->prepare(
-            "SELECT COUNT(*) FROM favori WHERE id_user = :id_user AND id_personnage = :id_personnage"
-        );
-        $statement->execute([':id_user' => $idUser, ':id_personnage' => $idPersonnage]);
-        return $statement->fetchColumn() > 0;
+        $this->idPersonnage = $idPersonnage;
     }
 
-    public function create(array $data)
+    public function getPseudo()
     {
-        $statement = $this->pdo->prepare(
-            "INSERT INTO favori (id_user, id_personnage)
-             VALUES (:id_user, :id_personnage)"
-        );
-        $statement->execute($data);
+        return $this->pseudo;
     }
 
-    public function delete(int $idUser, int $idPersonnage)
+    public function setPseudo($pseudo)
     {
-        $statement = $this->pdo->prepare(
-            "DELETE FROM favori WHERE id_user = :id_user AND id_personnage = :id_personnage"
-        );
-        $statement->execute([
-            ':id_user' => $idUser,
-            ':id_personnage' => $idPersonnage
-        ]);
+        $this->pseudo = $pseudo;
+    }
+
+    public function getNom()
+    {
+        return $this->nom;
+    }
+
+    public function setNom($nom)
+    {
+        $this->nom = $nom;
+    }
+
+    public function getPrenom()
+    {
+        return $this->prenom;
+    }
+
+    public function setPrenom($prenom)
+    {
+        $this->prenom = $prenom;
     }
 }

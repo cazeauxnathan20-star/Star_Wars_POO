@@ -1,29 +1,29 @@
 <?php
-require_once __DIR__ . "/Controller.php";
-require_once __DIR__ . "/../models/Utilisateur.php";
 
 class UtilisateurController extends Controller
 {
-    private $utilisateurModel;
+    private $utilisateurManager;
 
     public function __construct()
     {
-        parent::__construct();
-        $this->utilisateurModel = new Utilisateur($this->pdo);
+        $this->utilisateurManager = new UtilisateurManager();
     }
 
     public function liste()
     {
         $this->verifierAdmin();
-        $utilisateurs = $this->utilisateurModel->getAll();
-        require __DIR__ . "/../views/utilisateurs/liste.php";
+        $utilisateurs = $this->utilisateurManager->getAll();
+        $this->afficher('utilisateurs/liste', ['utilisateurs' => $utilisateurs]);
     }
 
     public function detail()
     {
         $this->verifierAdmin();
-        $utilisateur = $this->utilisateurModel->getById((int) $_GET['id']);
-        require __DIR__ . "/../views/utilisateurs/detail.php";
+        $utilisateur = $this->utilisateurManager->getById((int) ($_GET['id'] ?? 0));
+        if (!$utilisateur) {
+            $this->pageIntrouvable();
+        }
+        $this->afficher('utilisateurs/detail', ['utilisateur' => $utilisateur]);
     }
 
     public function ajouter()
@@ -31,34 +31,47 @@ class UtilisateurController extends Controller
         $this->verifierAdmin();
 
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $this->utilisateurModel->create($_POST['pseudo'], $_POST['email'], $_POST['mot_de_passe'], $_POST['role']);
+            $utilisateur = new Utilisateur();
+            $utilisateur->setPseudo($this->champ('pseudo'));
+            $utilisateur->setEmail($this->champ('email'));
+            $utilisateur->setRole($this->champ('role'));
+            $utilisateur->setMotDePasse(password_hash($_POST['mot_de_passe'], PASSWORD_DEFAULT));
+
+            $this->utilisateurManager->create($utilisateur);
             $this->redirection('utilisateurListe');
         }
-        require __DIR__ . "/../views/utilisateurs/ajouter.php";
+
+        $this->afficher('utilisateurs/ajouter');
     }
 
     public function modifier()
     {
         $this->verifierAdmin();
-        $id = (int) $_GET['id'];
+
+        $utilisateur = $this->utilisateurManager->getById((int) ($_GET['id'] ?? 0));
+        if (!$utilisateur) {
+            $this->pageIntrouvable();
+        }
 
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $this->utilisateurModel->update($id, $_POST['pseudo'], $_POST['email'], $_POST['role']);
+            $utilisateur->setPseudo($this->champ('pseudo'));
+            $utilisateur->setEmail($this->champ('email'));
+            $utilisateur->setRole($this->champ('role'));
+            $this->utilisateurManager->update($utilisateur);
 
             if ($_POST['mot_de_passe'] != "") {
-                $this->utilisateurModel->updateMotDePasse($id, $_POST['mot_de_passe']);
+                $this->utilisateurManager->updateMotDePasse($utilisateur->getIdUser(), $_POST['mot_de_passe']);
             }
             $this->redirection('utilisateurListe');
         }
 
-        $utilisateur = $this->utilisateurModel->getById($id);
-        require __DIR__ . "/../views/utilisateurs/modifier.php";
+        $this->afficher('utilisateurs/modifier', ['utilisateur' => $utilisateur]);
     }
 
     public function supprimer()
     {
         $this->verifierAdmin();
-        $this->utilisateurModel->delete((int) $_GET['id']);
+        $this->utilisateurManager->delete((int) ($_GET['id'] ?? 0));
         $this->redirection('utilisateurListe');
     }
 }

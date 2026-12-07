@@ -5,16 +5,16 @@
 <tr><th>Nom</th><th>Climat</th><th>Population</th><th>Actions</th></tr>
 <?php foreach ($planetes as $pl): ?>
 <tr>
-    <td><?= $pl['nom'] ?></td>
-    <td><?= $pl['climat'] ?></td>
-    <td><?= $pl['population'] ?></td>
+    <td><?= $pl->getNom() ?></td>
+    <td><?= $pl->getClimat() ?></td>
+    <td><?= $pl->getPopulation() ?></td>
     <td>
-        <?php if (!empty($pl['image'])): ?>
-            <img src="public/uploads/planetes/<?= htmlspecialchars($pl['image']) ?>" alt="<?= htmlspecialchars($pl['nom']) ?>" style="width:50px; height:50px; object-fit:cover; border-radius:8px; margin-right:0.5rem; vertical-align:middle;" />
+        <?php if (!empty($pl->getImage())): ?>
+            <img src="public/uploads/planetes/<?= htmlspecialchars($pl->getImage()) ?>" alt="<?= htmlspecialchars($pl->getNom()) ?>" style="width:50px; height:50px; object-fit:cover; border-radius:8px; margin-right:0.5rem; vertical-align:middle;" />
         <?php endif; ?>
-        <a href="?action=planeteDetail&id=<?= $pl['id_planete'] ?>">Voir</a>
-        <?php if ($estAdmin): ?><a href="?action=planeteModifier&id=<?= $pl['id_planete'] ?>">Modifier</a><?php endif; ?>
-<?php if ($estAdmin): ?><a href="?action=planeteSupprimer&id=<?= $pl['id_planete'] ?>" onclick="return confirm('Tu es sûr ?')">Supprimer</a><?php endif; ?>
+        <a href="?action=planeteDetail&id=<?= $pl->getIdPlanete() ?>">Voir</a>
+        <?php if ($estAdmin): ?><a href="?action=planeteModifier&id=<?= $pl->getIdPlanete() ?>">Modifier</a><?php endif; ?>
+<?php if ($estAdmin): ?><a href="?action=planeteSupprimer&id=<?= $pl->getIdPlanete() ?>" onclick="return confirm('Tu es sûr ?')">Supprimer</a><?php endif; ?>
     </td>
 </tr>
 

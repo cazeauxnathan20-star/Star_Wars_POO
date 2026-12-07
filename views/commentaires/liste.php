@@ -17,12 +17,12 @@
 
 <?php foreach ($commentaires as $c): ?>
 <tr>
-    <td><?= htmlspecialchars($c['pseudo'] ?? '') ?></td>
-    <td><?= htmlspecialchars(($c['prenom'] ?? '') . ' ' . ($c['nom'] ?? '')) ?></td>
-    <td><?= htmlspecialchars($c['contenu']) ?></td>
+    <td><?= htmlspecialchars($c->getPseudo() ?? '') ?></td>
+    <td><?= htmlspecialchars(($c->getPrenom() ?? '') . ' ' . ($c->getNom() ?? '')) ?></td>
+    <td><?= htmlspecialchars($c->getContenu()) ?></td>
     <?php if ($estAdmin): ?>
     <td>
-        <a href="index.php?action=commentaireSupprimer&id=<?= $c['id_commentaire'] ?>" onclick="return confirm('Supprimer ?')">Supprimer</a>
+        <a href="index.php?action=commentaireSupprimer&id=<?= $c->getIdCommentaire() ?>" onclick="return confirm('Supprimer ?')">Supprimer</a>
     </td>
     <?php endif; ?>
 </tr>

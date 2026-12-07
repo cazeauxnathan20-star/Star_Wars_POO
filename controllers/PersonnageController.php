@@ -1,17 +1,12 @@
 <?php
-require_once __DIR__ . "/Controller.php";
-require_once __DIR__ . "/../models/Personnage.php";
-require_once __DIR__ . "/../models/Espece.php";
-require_once __DIR__ . "/../models/Planete.php";
 
 class PersonnageController extends Controller
 {
-    private $personnageModel;
+    private $personnageManager;
 
     public function __construct()
     {
-        parent::__construct();
-        $this->personnageModel = new Personnage($this->pdo);
+        $this->personnageManager = new PersonnageManager();
     }
 
     public function liste()
@@ -22,18 +17,24 @@ class PersonnageController extends Controller
         }
 
         if ($searchTerm != "") {
-            $personnages = $this->personnageModel->search($searchTerm);
+            $personnages = $this->personnageManager->search($searchTerm);
         } else {
-            $personnages = $this->personnageModel->getAll();
+            $personnages = $this->personnageManager->getAll();
         }
 
-        require __DIR__ . "/../views/personnages/liste.php";
+        $this->afficher('personnages/liste', [
+            'personnages' => $personnages,
+            'searchTerm'  => $searchTerm
+        ]);
     }
 
     public function detail()
     {
-        $personnage = $this->personnageModel->getById((int) $_GET['id']);
-        require __DIR__ . "/../views/personnages/detail.php";
+        $personnage = $this->personnageManager->getById((int) ($_GET['id'] ?? 0));
+        if (!$personnage) {
+            $this->pageIntrouvable();
+        }
+        $this->afficher('personnages/detail', ['personnage' => $personnage]);
     }
 
     public function ajouter()
@@ -41,60 +42,60 @@ class PersonnageController extends Controller
         $this->verifierAdmin();
 
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $image = $this->uploadImage('personnages', 'perso');
-
-            $this->personnageModel->create([
-                ':nom'            => $_POST['nom'],
-                ':prenom'         => $_POST['prenom'],
-                ':date_naissance' => $_POST['date_naissance'],
-                ':id_espece'      => $_POST['id_espece'],
-                ':id_planete'     => $_POST['id_planete'],
-                ':image'          => $image
-            ]);
+            $personnage = new Personnage();
+            $this->remplirPersonnage($personnage);
+            $this->personnageManager->create($personnage);
             $this->redirection('personnageListe');
         }
 
-        $especeModel = new Espece($this->pdo);
-        $planeteModel = new Planete($this->pdo);
-        $especes = $especeModel->getAll();
-        $planetes = $planeteModel->getAll();
-
-        require __DIR__ . "/../views/personnages/ajouter.php";
+        $this->afficher('personnages/ajouter', $this->listesDeroulantes());
     }
 
     public function modifier()
     {
         $this->verifierAdmin();
-        $id = (int) $_GET['id'];
-        $personnage = $this->personnageModel->getById($id);
+
+        $personnage = $this->personnageManager->getById((int) ($_GET['id'] ?? 0));
+        if (!$personnage) {
+            $this->pageIntrouvable();
+        }
 
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $image = $this->uploadImage('personnages', 'perso', $personnage['image']);
-
-            $this->personnageModel->update([
-                ':nom'            => $_POST['nom'],
-                ':prenom'         => $_POST['prenom'],
-                ':date_naissance' => $_POST['date_naissance'],
-                ':id_espece'      => $_POST['id_espece'],
-                ':id_planete'     => $_POST['id_planete'],
-                ':image'          => $image,
-                ':id'             => $id
-            ]);
+            $this->remplirPersonnage($personnage);
+            $this->personnageManager->update($personnage);
             $this->redirection('personnageListe');
         }
 
-        $especeModel = new Espece($this->pdo);
-        $planeteModel = new Planete($this->pdo);
-        $especes = $especeModel->getAll();
-        $planetes = $planeteModel->getAll();
-
-        require __DIR__ . "/../views/personnages/modifier.php";
+        $donnees = $this->listesDeroulantes();
+        $donnees['personnage'] = $personnage;
+        $this->afficher('personnages/modifier', $donnees);
     }
 
     public function supprimer()
     {
         $this->verifierAdmin();
-        $this->personnageModel->delete((int) $_GET['id']);
+        $this->personnageManager->delete((int) ($_GET['id'] ?? 0));
         $this->redirection('personnageListe');
+    }
+
+    private function remplirPersonnage(Personnage $personnage)
+    {
+        $personnage->setNom($this->champ('nom'));
+        $personnage->setPrenom($this->champ('prenom'));
+        $personnage->setDateNaissance($this->champ('date_naissance'));
+        $personnage->setIdEspece($this->champ('id_espece'));
+        $personnage->setIdPlanete($this->champ('id_planete'));
+        $personnage->setImage($this->uploadImage('personnages', 'perso', $personnage->getImage()));
+    }
+
+    private function listesDeroulantes()
+    {
+        $especeManager = new EspeceManager();
+        $planeteManager = new PlaneteManager();
+
+        return [
+            'especes'  => $especeManager->getAll(),
+            'planetes' => $planeteManager->getAll()
+        ];
     }
 }

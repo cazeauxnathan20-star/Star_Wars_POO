@@ -1,19 +1,28 @@
 <?php
-require_once __DIR__ . "/../config/database.php";
 
-class Controller
+abstract class Controller
 {
-    protected $pdo;
-
-    public function __construct()
+    protected function afficher($vue, $donnees = [])
     {
-        $database = new Database();
-        $this->pdo = $database->getConnexion();
+        extract($donnees);
+
+        $estConnecte = $this->estConnecte();
+        $estAdmin = $this->estAdmin();
+        $pseudoConnecte = $estConnecte ? $_SESSION['utilisateur']['pseudo'] : null;
+
+        require __DIR__ . "/../views/" . $vue . ".php";
     }
 
     protected function redirection($action)
     {
         header('Location: index.php?action=' . $action);
+        exit;
+    }
+
+    protected function pageIntrouvable()
+    {
+        http_response_code(404);
+        echo "<h1>404 - Page introuvable</h1>";
         exit;
     }
 
@@ -24,7 +33,12 @@ class Controller
 
     protected function estAdmin()
     {
-        return isset($_SESSION['utilisateur']) && $_SESSION['utilisateur']['role'] == 'admin';
+        return $this->estConnecte() && $_SESSION['utilisateur']['role'] == 'admin';
+    }
+
+    protected function getIdUtilisateurConnecte()
+    {
+        return $_SESSION['utilisateur']['id_user'];
     }
 
     protected function verifierConnexion()
@@ -38,9 +52,17 @@ class Controller
     {
         if (!$this->estAdmin()) {
             http_response_code(403);
-            require __DIR__ . "/../views/acces_refuse.php";
+            $this->afficher('acces_refuse');
             exit;
         }
+    }
+
+    protected function champ($nom)
+    {
+        if (!isset($_POST[$nom]) || trim($_POST[$nom]) === '') {
+            return null;
+        }
+        return trim($_POST[$nom]);
     }
 
     protected function uploadImage($dossier, $prefixe, $ancienneImage = null)

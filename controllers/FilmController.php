@@ -1,27 +1,27 @@
 <?php
-require_once __DIR__ . "/Controller.php";
-require_once __DIR__ . "/../models/Film.php";
 
 class FilmController extends Controller
 {
-    private $filmModel;
+    private $filmManager;
 
     public function __construct()
     {
-        parent::__construct();
-        $this->filmModel = new Film($this->pdo);
+        $this->filmManager = new FilmManager();
     }
 
     public function liste()
     {
-        $films = $this->filmModel->getAll();
-        require __DIR__ . "/../views/films/liste.php";
+        $films = $this->filmManager->getAll();
+        $this->afficher('films/liste', ['films' => $films]);
     }
 
     public function detail()
     {
-        $film = $this->filmModel->getById((int) $_GET['id']);
-        require __DIR__ . "/../views/films/detail.php";
+        $film = $this->filmManager->getById((int) ($_GET['id'] ?? 0));
+        if (!$film) {
+            $this->pageIntrouvable();
+        }
+        $this->afficher('films/detail', ['film' => $film]);
     }
 
     public function ajouter()
@@ -29,41 +29,45 @@ class FilmController extends Controller
         $this->verifierAdmin();
 
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $this->filmModel->create([
-                ':titre'       => $_POST['titre'],
-                ':date_sortie' => $_POST['date_sortie'],
-                ':episode'     => $_POST['episode'],
-                ':image_url'   => $_POST['image_url']
-            ]);
+            $film = new Film();
+            $this->remplirFilm($film);
+            $this->filmManager->create($film);
             $this->redirection('filmListe');
         }
-        require __DIR__ . "/../views/films/ajouter.php";
+
+        $this->afficher('films/ajouter');
     }
 
     public function modifier()
     {
         $this->verifierAdmin();
-        $id = (int) $_GET['id'];
+
+        $film = $this->filmManager->getById((int) ($_GET['id'] ?? 0));
+        if (!$film) {
+            $this->pageIntrouvable();
+        }
 
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $this->filmModel->update([
-                ':titre'       => $_POST['titre'],
-                ':date_sortie' => $_POST['date_sortie'],
-                ':episode'     => $_POST['episode'],
-                ':image_url'   => $_POST['image_url'],
-                ':id'          => $id
-            ]);
+            $this->remplirFilm($film);
+            $this->filmManager->update($film);
             $this->redirection('filmListe');
         }
 
-        $film = $this->filmModel->getById($id);
-        require __DIR__ . "/../views/films/modifier.php";
+        $this->afficher('films/modifier', ['film' => $film]);
     }
 
     public function supprimer()
     {
         $this->verifierAdmin();
-        $this->filmModel->delete((int) $_GET['id']);
+        $this->filmManager->delete((int) ($_GET['id'] ?? 0));
         $this->redirection('filmListe');
+    }
+
+    private function remplirFilm(Film $film)
+    {
+        $film->setTitre($this->champ('titre'));
+        $film->setDateSortie($this->champ('date_sortie'));
+        $film->setEpisode($this->champ('episode'));
+        $film->setImageUrl($this->champ('image_url'));
     }
 }

@@ -27,9 +27,9 @@
         <ul class="film-grid">
             <?php foreach ($films as $film): ?>
                 <li class="film-item">
-                    <a class="film-link" href="index.php?action=filmDetail&id=<?= $film['id_film'] ?>">
-                        <strong><?= htmlspecialchars($film['titre']) ?></strong>
-                        <span>Épisode <?= htmlspecialchars($film['episode']) ?></span>
+                    <a class="film-link" href="index.php?action=filmDetail&id=<?= $film->getIdFilm() ?>">
+                        <strong><?= htmlspecialchars($film->getTitre()) ?></strong>
+                        <span>Épisode <?= htmlspecialchars($film->getEpisode()) ?></span>
                     </a>
                 </li>
             <?php endforeach; ?>
@@ -48,9 +48,9 @@
         <ul class="character-grid">
             <?php foreach (array_slice($personnages, 0, 6) as $personnage): ?>
                 <li class="character-item">
-                    <a class="character-card character-link" href="index.php?action=personnageDetail&id=<?= $personnage['id_personnage'] ?>">
-                        <strong><?= htmlspecialchars($personnage['prenom'] . ' ' . $personnage['nom']) ?></strong>
-                        <span><?= htmlspecialchars($personnage['espece']) ?> • <?= htmlspecialchars($personnage['planete']) ?></span>
+                    <a class="character-card character-link" href="index.php?action=personnageDetail&id=<?= $personnage->getIdPersonnage() ?>">
+                        <strong><?= htmlspecialchars($personnage->getPrenom() . ' ' . $personnage->getNom()) ?></strong>
+                        <span><?= htmlspecialchars($personnage->getEspece()) ?> • <?= htmlspecialchars($personnage->getPlanete()) ?></span>
                     </a>
                 </li>
             <?php endforeach; ?>

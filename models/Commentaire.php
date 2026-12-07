@@ -1,35 +1,83 @@
 <?php
 
-class Commentaire
+class Commentaire extends Entity
 {
-    private PDO $pdo;
+    private $idCommentaire;
+    private $contenu;
+    private $idUser;
+    private $idPersonnage;
 
-    public function __construct(PDO $pdo)
+    private $pseudo;
+    private $nom;
+    private $prenom;
+
+    public function getIdCommentaire()
     {
-        $this->pdo = $pdo;
+        return $this->idCommentaire;
     }
 
-    public function getAll()
+    public function setIdCommentaire($idCommentaire)
     {
-        $sql = "SELECT c.*, u.pseudo, p.nom, p.prenom
-                FROM commentaire c
-                LEFT JOIN utilisateur u ON c.id_user = u.id_user
-                LEFT JOIN personnage p ON c.id_personnage = p.id_personnage";
-        return $this->pdo->query($sql)->fetchAll();
+        $this->idCommentaire = $idCommentaire;
     }
 
-    public function create(array $data)
+    public function getContenu()
     {
-        $statement = $this->pdo->prepare(
-            "INSERT INTO commentaire (contenu, id_user, id_personnage)
-             VALUES (:contenu, :id_user, :id_personnage)"
-        );
-        $statement->execute($data);
+        return $this->contenu;
     }
 
-    public function delete(int $id)
+    public function setContenu($contenu)
     {
-        $statement = $this->pdo->prepare("DELETE FROM commentaire WHERE id_commentaire = :id");
-        $statement->execute([':id' => $id]);
+        $this->contenu = $contenu;
+    }
+
+    public function getIdUser()
+    {
+        return $this->idUser;
+    }
+
+    public function setIdUser($idUser)
+    {
+        $this->idUser = $idUser;
+    }
+
+    public function getIdPersonnage()
+    {
+        return $this->idPersonnage;
+    }
+
+    public function setIdPersonnage($idPersonnage)
+    {
+        $this->idPersonnage = $idPersonnage;
+    }
+
+    public function getPseudo()
+    {
+        return $this->pseudo;
+    }
+
+    public function setPseudo($pseudo)
+    {
+        $this->pseudo = $pseudo;
+    }
+
+    public function getNom()
+    {
+        return $this->nom;
+    }
+
+    public function setNom($nom)
+    {
+        $this->nom = $nom;
+    }
+
+    public function getPrenom()
+    {
+        return $this->prenom;
+    }
+
+    public function setPrenom($prenom)
+    {
+        $this->prenom = $prenom;
     }
 }

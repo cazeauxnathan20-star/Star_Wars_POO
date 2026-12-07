@@ -1,77 +1,110 @@
 <?php
 
-class Personnage
+class Personnage extends Entity
 {
-    private PDO $pdo;
+    private $idPersonnage;
+    private $nom;
+    private $prenom;
+    private $dateNaissance;
+    private $idEspece;
+    private $idPlanete;
+    private $image;
 
-    public function __construct(PDO $pdo)
+    private $espece;
+    private $planete;
+
+    public function getIdPersonnage()
     {
-        $this->pdo = $pdo;
+        return $this->idPersonnage;
     }
 
-    public function getAll()
+    public function setIdPersonnage($idPersonnage)
     {
-        $sql = "SELECT p.*, e.nom AS espece, pl.nom AS planete
-                FROM personnage p
-                LEFT JOIN espece e ON p.id_espece = e.id_espece
-                LEFT JOIN planete pl ON p.id_planete = pl.id_planete";
-        return $this->pdo->query($sql)->fetchAll();
+        $this->idPersonnage = $idPersonnage;
     }
 
-    public function search(string $term)
+    public function getNom()
     {
-        $sql = "SELECT p.*, e.nom AS espece, pl.nom AS planete
-                FROM personnage p
-                LEFT JOIN espece e ON p.id_espece = e.id_espece
-                LEFT JOIN planete pl ON p.id_planete = pl.id_planete
-                WHERE p.nom LIKE :nom_term
-                   OR p.prenom LIKE :prenom_term
-                   OR CONCAT_WS(' ', p.prenom, p.nom) LIKE :full_name_term";
-        $statement = $this->pdo->prepare($sql);
-        $likeTerm = '%' . $term . '%';
-        $statement->execute([
-            ':nom_term' => $likeTerm,
-            ':prenom_term' => $likeTerm,
-            ':full_name_term' => $likeTerm
-        ]);
-        return $statement->fetchAll();
+        return $this->nom;
     }
 
-    public function getById(int $id)
+    public function setNom($nom)
     {
-        $sql = "SELECT p.*, e.nom AS espece, pl.nom AS planete
-                FROM personnage p
-                LEFT JOIN espece e ON p.id_espece = e.id_espece
-                LEFT JOIN planete pl ON p.id_planete = pl.id_planete
-                WHERE p.id_personnage = :id";
-        $statement = $this->pdo->prepare($sql);
-        $statement->execute([':id' => $id]);
-        return $statement->fetch();
+        $this->nom = $nom;
     }
 
-    public function create(array $data)
+    public function getPrenom()
     {
-        $statement = $this->pdo->prepare(
-            "INSERT INTO personnage (nom, prenom, date_naissance, id_espece, id_planete, image)
-             VALUES (:nom, :prenom, :date_naissance, :id_espece, :id_planete, :image)"
-        );
-        $statement->execute($data);
+        return $this->prenom;
     }
 
-    public function update(array $data)
+    public function setPrenom($prenom)
     {
-        $statement = $this->pdo->prepare(
-            "UPDATE personnage
-             SET nom = :nom, prenom = :prenom, date_naissance = :date_naissance,
-                 id_espece = :id_espece, id_planete = :id_planete, image = :image
-             WHERE id_personnage = :id"
-        );
-        $statement->execute($data);
+        $this->prenom = $prenom;
     }
 
-    public function delete(int $id)
+    public function getNomComplet()
     {
-        $statement = $this->pdo->prepare("DELETE FROM personnage WHERE id_personnage = :id");
-        $statement->execute([':id' => $id]);
+        return $this->prenom . ' ' . $this->nom;
+    }
+
+    public function getDateNaissance()
+    {
+        return $this->dateNaissance;
+    }
+
+    public function setDateNaissance($dateNaissance)
+    {
+        $this->dateNaissance = $dateNaissance;
+    }
+
+    public function getIdEspece()
+    {
+        return $this->idEspece;
+    }
+
+    public function setIdEspece($idEspece)
+    {
+        $this->idEspece = $idEspece;
+    }
+
+    public function getIdPlanete()
+    {
+        return $this->idPlanete;
+    }
+
+    public function setIdPlanete($idPlanete)
+    {
+        $this->idPlanete = $idPlanete;
+    }
+
+    public function getImage()
+    {
+        return $this->image;
+    }
+
+    public function setImage($image)
+    {
+        $this->image = $image;
+    }
+
+    public function getEspece()
+    {
+        return $this->espece;
+    }
+
+    public function setEspece($espece)
+    {
+        $this->espece = $espece;
+    }
+
+    public function getPlanete()
+    {
+        return $this->planete;
+    }
+
+    public function setPlanete($planete)
+    {
+        $this->planete = $planete;
     }
 }

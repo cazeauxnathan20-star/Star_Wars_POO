@@ -8,7 +8,7 @@
     <label>Espèce :
         <select name="id_espece">
             <?php foreach ($especes as $e): ?>
-                <option value="<?= $e['id_espece'] ?>"><?= $e['nom'] ?></option>
+                <option value="<?= $e->getIdEspece() ?>"><?= $e->getNom() ?></option>
             <?php endforeach; ?>
         </select>
     </label><br>
@@ -18,7 +18,7 @@
 
         <select name="id_planete">
             <?php foreach ($planetes as $pl): ?>
-                <option value="<?= $pl['id_planete'] ?>"><?= $pl['nom'] ?></option>
+                <option value="<?= $pl->getIdPlanete() ?>"><?= $pl->getNom() ?></option>
             <?php endforeach; ?>
         </select>
     </label><br>

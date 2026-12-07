@@ -16,21 +16,21 @@
 <?php if (!empty($personnages)): ?>
     <?php foreach ($personnages as $p): ?>
     <tr>
-        <td style="padding: 0.75rem;"><?= htmlspecialchars($p['nom']) ?></td>
-        <td style="padding: 0.75rem;"><?= htmlspecialchars($p['prenom']) ?></td>
-        <td style="padding: 0.75rem;"><?= htmlspecialchars($p['espece']) ?></td>
-        <td style="padding: 0.75rem;"><?= htmlspecialchars($p['planete']) ?></td>
+        <td style="padding: 0.75rem;"><?= htmlspecialchars($p->getNom()) ?></td>
+        <td style="padding: 0.75rem;"><?= htmlspecialchars($p->getPrenom()) ?></td>
+        <td style="padding: 0.75rem;"><?= htmlspecialchars($p->getEspece()) ?></td>
+        <td style="padding: 0.75rem;"><?= htmlspecialchars($p->getPlanete()) ?></td>
         <td style="padding: 0.75rem;">
             <div style="display:flex; align-items:center; gap:0.75rem;">
-                <?php if (!empty($p['image'])): ?>
-                    <img src="public/uploads/personnages/<?= htmlspecialchars($p['image']) ?>" alt="<?= htmlspecialchars($p['nom']) ?>" style="width:50px; height:50px; object-fit:cover; border-radius:8px;" />
+                <?php if (!empty($p->getImage())): ?>
+                    <img src="public/uploads/personnages/<?= htmlspecialchars($p->getImage()) ?>" alt="<?= htmlspecialchars($p->getNom()) ?>" style="width:50px; height:50px; object-fit:cover; border-radius:8px;" />
                 <?php endif; ?>
 
                 <div style="display:flex; flex-direction:column; gap:0.25rem;">
-                    <a href="index.php?action=personnageDetail&id=<?= $p['id_personnage'] ?>">Voir</a>
-                    <?php if ($estAdmin): ?><a href="index.php?action=personnageModifier&id=<?= $p['id_personnage'] ?>">Modifier</a><?php endif; ?>
+                    <a href="index.php?action=personnageDetail&id=<?= $p->getIdPersonnage() ?>">Voir</a>
+                    <?php if ($estAdmin): ?><a href="index.php?action=personnageModifier&id=<?= $p->getIdPersonnage() ?>">Modifier</a><?php endif; ?>
 
-            <?php if ($estAdmin): ?><a href="index.php?action=personnageSupprimer&id=<?= $p['id_personnage'] ?>" onclick="return confirm('Tu es sûr ?')">Supprimer</a><?php endif; ?>
+            <?php if ($estAdmin): ?><a href="index.php?action=personnageSupprimer&id=<?= $p->getIdPersonnage() ?>" onclick="return confirm('Tu es sûr ?')">Supprimer</a><?php endif; ?>
         </td>
     </tr>
     <?php endforeach; ?>

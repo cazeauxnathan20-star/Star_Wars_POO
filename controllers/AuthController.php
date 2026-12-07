@@ -1,25 +1,26 @@
 <?php
-require_once __DIR__ . "/Controller.php";
-require_once __DIR__ . "/../models/Utilisateur.php";
 
 class AuthController extends Controller
 {
+    private $utilisateurManager;
+
+    public function __construct()
+    {
+        $this->utilisateurManager = new UtilisateurManager();
+    }
+
     public function connexion()
     {
         $erreur = "";
 
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $pseudo = trim($_POST['pseudo']);
-            $motDePasse = $_POST['mot_de_passe'];
+            $utilisateur = $this->utilisateurManager->getByPseudo(trim($_POST['pseudo']));
 
-            $utilisateurModel = new Utilisateur($this->pdo);
-            $utilisateur = $utilisateurModel->getByPseudo($pseudo);
-
-            if ($utilisateur && password_verify($motDePasse, $utilisateur['mot_de_passe'])) {
+            if ($utilisateur && $utilisateur->verifierMotDePasse($_POST['mot_de_passe'])) {
                 $_SESSION['utilisateur'] = [
-                    'id_user' => $utilisateur['id_user'],
-                    'pseudo'  => $utilisateur['pseudo'],
-                    'role'    => $utilisateur['role']
+                    'id_user' => $utilisateur->getIdUser(),
+                    'pseudo'  => $utilisateur->getPseudo(),
+                    'role'    => $utilisateur->getRole()
                 ];
                 $this->redirection('accueil');
             } else {
@@ -27,7 +28,7 @@ class AuthController extends Controller
             }
         }
 
-        require __DIR__ . "/../views/auth/connexion.php";
+        $this->afficher('auth/connexion', ['erreur' => $erreur]);
     }
 
     public function inscription()
@@ -40,21 +41,25 @@ class AuthController extends Controller
             $motDePasse = $_POST['mot_de_passe'];
             $confirmation = $_POST['confirmation'];
 
-            $utilisateurModel = new Utilisateur($this->pdo);
-
             if ($pseudo == "" || $email == "" || $motDePasse == "") {
                 $erreur = "Tous les champs sont obligatoires.";
             } elseif ($motDePasse != $confirmation) {
                 $erreur = "Les deux mots de passe ne sont pas identiques.";
-            } elseif ($utilisateurModel->getByPseudo($pseudo)) {
+            } elseif ($this->utilisateurManager->getByPseudo($pseudo)) {
                 $erreur = "Ce pseudo est déjà utilisé.";
             } else {
-                $utilisateurModel->create($pseudo, $email, $motDePasse, 'user');
+                $utilisateur = new Utilisateur();
+                $utilisateur->setPseudo($pseudo);
+                $utilisateur->setEmail($email);
+                $utilisateur->setMotDePasse(password_hash($motDePasse, PASSWORD_DEFAULT));
+                $utilisateur->setRole('user');
+
+                $this->utilisateurManager->create($utilisateur);
                 $this->redirection('connexion');
             }
         }
 
-        require __DIR__ . "/../views/auth/inscription.php";
+        $this->afficher('auth/inscription', ['erreur' => $erreur]);
     }
 
     public function deconnexion()

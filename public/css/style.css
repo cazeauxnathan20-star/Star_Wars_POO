@@ -1,4 +1,4 @@
-/* Style global pour l'application Star Wars */
+
 :root {
     --bg: #000000;
     --surface: #c2391b;
@@ -9,7 +9,7 @@
     --accent-dark: #d99b33;
     --border: rgba(105, 9, 9, 0.12);
 
-    /* effets */
+
     --energy: rgba(245, 182, 66, 0.55);
     --energy-soft: rgba(245, 182, 66, 0.18);
     --danger: rgba(210, 64, 64, 0.55);
@@ -30,7 +30,7 @@ html, body {
     color: var(--text);
 }
 
-/* Fond spatial : étoiles + nébuleuses générées en CSS (net à toutes les résolutions) */
+
 html {
     background-color: #000;
     background:
@@ -411,7 +411,7 @@ body {
     }
 }
 
-/* Styles supplémentaires pour les tables et formulaires */
+
 table {
     border-color: var(--border) !important;
     background: rgba(255,255,255,0.02);
@@ -458,14 +458,12 @@ a:hover {
     margin: 0 0 0.5rem 0;
 }
 
-/* -----------------------------
-   Ajouts “mode Star Wars” (CSS only)
-   ----------------------------- */
-
-/* Superposition énergie + grille fine (performance friendly) */
 
 
-/* Ajout scanlines via ::after pour rester compatible avec le layer existant */
+
+
+
+
 body::after {
     content: "";
     position: fixed;
@@ -484,7 +482,7 @@ body::after {
 }
 
 
-/* Glow “Star Wars” plus propre */
+
 a:hover {
     color: var(--text);
     text-shadow:
@@ -495,7 +493,7 @@ a:hover {
     border-color: rgba(245,182,66,0.45);
 }
 
-/* Sous-titres (et liens) dans les “cartes Star Wars” : pas de soulignement, style laser */
+
 .sw-entity-subtitle,
 .sw-entity-subtitle a,
 .sw-entity-subtitle a:visited {
@@ -511,14 +509,14 @@ a:hover {
     letter-spacing: 0.02em;
 }
 
-/* Au cas où certains titres/sous-titres seraient des liens */
+
 .sw-entity-card a,
 .sw-entity-card a:visited {
     text-decoration: none !important;
     -webkit-text-decoration: none !important;
 }
 
-/* Evite le soulignement sur les liens “titres”/zones cartes (cas où le contenu n'a pas sw-entity-subtitle) */
+
 .sw-entity-card h1 a,
 .sw-entity-card h2 a,
 .sw-entity-card h3 a,
@@ -530,7 +528,7 @@ a:hover {
 
 
 
-/* “Star Wars vibe” sur les cartes (effet de champ de force au hover) */
+
 .card:hover,
 .film-item:hover,
 .character-card:hover,
@@ -543,7 +541,7 @@ a:hover {
         0 0 26px rgba(245,182,66,0.12);
 }
 
-/* Accent “laser” uniquement pour le H1 du header (on garde les autres h1 sans style jaune) */
+
 .site-header h1 {
     position: absolute;
     left: 50%;
@@ -585,7 +583,7 @@ a:hover {
     filter: blur(0.2px);
 }
 
-/* Styles confinés au header (on ne touche pas les autres titres h1) */
+
 .site-header h1 {
     color: #ff0000;
 }
@@ -613,7 +611,7 @@ a:hover {
 
 
 
-/* Rayons d’énergie sur CTA au lieu de glow sur tout le texte */
+
 button[type="submit"]:hover,
 input[type="submit"]:hover,
 .button--primary:hover {
@@ -630,7 +628,7 @@ body {
     overflow-x: hidden;
 }
 
-/* Rayons lents (option : réduit si user préfère) */
+
 @keyframes sw-ray {
     0% {
         transform: translate3d(-4%, -2%, 0) rotate(-8deg);
@@ -673,7 +671,7 @@ body::after {
     }
 }
 
-/* Glow sur titres / sections “actives” */
+
 .card--highlight {
     box-shadow:
         0 0 0 1px rgba(245, 182, 66, 0.25) inset,
@@ -681,7 +679,7 @@ body::after {
         0 0 28px rgba(245, 182, 66, 0.12);
 }
 
-/* Boutons : halo énergie */
+
 .button--primary {
     position: relative;
     isolation: isolate;
@@ -703,7 +701,7 @@ body::after {
     box-shadow: 0 16px 40px rgba(245, 182, 66, 0.20);
 }
 
-/* “Bord laser” sur film items */
+
 .film-item {
     position: relative;
 }
@@ -726,12 +724,12 @@ body::after {
         0 0 22px rgba(245, 182, 66, 0.20);
 }
 
-/* Character-card: glow léger */
+
 .character-card:hover {
     box-shadow: 0 0 0 1px rgba(245,182,66,0.18) inset;
 }
 
-/* Focus états “énergie” pour formulaires */
+
 input[type="text"],
 input[type="email"],
 input[type="date"],
@@ -754,7 +752,7 @@ select:focus {
         0 0 22px rgba(245, 182, 66, 0.12);
 }
 
-/* Table : hover + lignes plus lisibles */
+
 table tbody tr {
     transition: background 0.15s ease;
 }
@@ -767,7 +765,7 @@ table td, table th {
     border-color: var(--border) !important;
 }
 
-/* CTA/submits (quand il n'y a pas de class) */
+
 button[type="submit"],
 input[type="submit"] {
     border-radius: 999px;

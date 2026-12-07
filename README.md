@@ -25,16 +25,31 @@ Application web en PHP qui permet de gérer un univers Star Wars : films, person
 ## Structure du projet
 
 ```
-├── index.php          # Point d'entrée : lit ?action=... et appelle le routeur
+├── index.php              # Point d'entrée : charge l'autoloader et appelle le routeur
 ├── config/
-│   └── database.php   # Connexion PDO à la base de données
-├── controllers/       # Contrôleurs + routeur (RouterControllers.php)
-├── models/            # Classes métier (Film, Personnage, Vaisseau...)
-├── views/             # Pages HTML/PHP, un dossier par entité
+│   ├── Autoloader.php     # Charge automatiquement les classes (plus de require partout)
+│   └── Database.php       # Connexion PDO à la base de données
+├── controllers/
+│   ├── Router.php         # Associe ?action=... à un contrôleur et une méthode
+│   ├── Controller.php     # Classe mère des contrôleurs (afficher, droits, upload...)
+│   └── FilmController.php, PersonnageController.php...
+├── models/
+│   ├── Entity.php         # Classe mère des entités (méthode hydrate)
+│   ├── Manager.php        # Classe mère des managers (connexion PDO)
+│   ├── Film.php, Personnage.php...               # Entités : propriétés privées + getters/setters
+│   └── FilmManager.php, PersonnageManager.php... # Managers : requêtes SQL qui renvoient des objets
+├── views/                 # Pages HTML/PHP, un dossier par entité
 └── public/
-    ├── css/           # Feuilles de style
-    └── uploads/       # Images envoyées (personnages, planètes)
+    ├── css/               # Feuilles de style
+    └── uploads/           # Images envoyées
 ```
+
+### Fonctionnement en POO
+
+- Une **entité** (ex : `Film`) représente une ligne de la table : ses attributs sont `private` et on y accède avec des getters/setters (`$film->getTitre()`).
+- Un **manager** (ex : `FilmManager`) fait les requêtes SQL : `getAll()`, `getById()`, `create()`, `update()`, `delete()`. Il renvoie des objets `Film`.
+- Un **contrôleur** (ex : `FilmController`) récupère les données du formulaire, remplit l'objet, appelle le manager puis affiche la vue.
+- **Héritage** : toutes les entités héritent de `Entity`, tous les managers de `Manager` et tous les contrôleurs de `Controller`.
 
 ## Installation
 
@@ -45,7 +60,7 @@ Application web en PHP qui permet de gérer un univers Star Wars : films, person
 2. Démarrer **Apache** et **MySQL** depuis le panneau XAMPP.
 3. Dans phpMyAdmin, créer une base nommée `starwars_db`.
 4. Exécuter le script `sql/ajout_role.sql` dans phpMyAdmin (ajoute la colonne `role` et hache les mots de passe).
-5. Vérifier les paramètres de connexion dans `config/database.php` (hôte, port, utilisateur, mot de passe). Par défaut : `localhost`, port `3307`, utilisateur `root`, sans mot de passe.
+5. Vérifier les paramètres de connexion dans `config/Database.php` (hôte, port, utilisateur, mot de passe). Par défaut : `localhost`, port `3307`, utilisateur `root`, sans mot de passe.
 6. Ouvrir le site dans le navigateur :
    ```
    http://localhost/star-wars-mvc-poo/

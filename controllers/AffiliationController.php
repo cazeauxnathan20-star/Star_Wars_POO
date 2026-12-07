@@ -1,27 +1,27 @@
 <?php
-require_once __DIR__ . "/Controller.php";
-require_once __DIR__ . "/../models/Affiliation.php";
 
 class AffiliationController extends Controller
 {
-    private $affiliationModel;
+    private $affiliationManager;
 
     public function __construct()
     {
-        parent::__construct();
-        $this->affiliationModel = new Affiliation($this->pdo);
+        $this->affiliationManager = new AffiliationManager();
     }
 
     public function liste()
     {
-        $affiliations = $this->affiliationModel->getAll();
-        require __DIR__ . "/../views/affiliations/liste.php";
+        $affiliations = $this->affiliationManager->getAll();
+        $this->afficher('affiliations/liste', ['affiliations' => $affiliations]);
     }
 
     public function detail()
     {
-        $affiliation = $this->affiliationModel->getById((int) $_GET['id']);
-        require __DIR__ . "/../views/affiliations/detail.php";
+        $affiliation = $this->affiliationManager->getById((int) ($_GET['id'] ?? 0));
+        if (!$affiliation) {
+            $this->pageIntrouvable();
+        }
+        $this->afficher('affiliations/detail', ['affiliation' => $affiliation]);
     }
 
     public function ajouter()
@@ -29,33 +29,37 @@ class AffiliationController extends Controller
         $this->verifierAdmin();
 
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $this->affiliationModel->create([':nom' => $_POST['nom']]);
+            $affiliation = new Affiliation();
+            $affiliation->setNom($this->champ('nom'));
+            $this->affiliationManager->create($affiliation);
             $this->redirection('affiliationListe');
         }
-        require __DIR__ . "/../views/affiliations/ajouter.php";
+
+        $this->afficher('affiliations/ajouter');
     }
 
     public function modifier()
     {
         $this->verifierAdmin();
-        $id = (int) $_GET['id'];
+
+        $affiliation = $this->affiliationManager->getById((int) ($_GET['id'] ?? 0));
+        if (!$affiliation) {
+            $this->pageIntrouvable();
+        }
 
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-            $this->affiliationModel->update([
-                ':nom' => $_POST['nom'],
-                ':id'  => $id
-            ]);
+            $affiliation->setNom($this->champ('nom'));
+            $this->affiliationManager->update($affiliation);
             $this->redirection('affiliationListe');
         }
 
-        $affiliation = $this->affiliationModel->getById($id);
-        require __DIR__ . "/../views/affiliations/modifier.php";
+        $this->afficher('affiliations/modifier', ['affiliation' => $affiliation]);
     }
 
     public function supprimer()
     {
         $this->verifierAdmin();
-        $this->affiliationModel->delete((int) $_GET['id']);
+        $this->affiliationManager->delete((int) ($_GET['id'] ?? 0));
         $this->redirection('affiliationListe');
     }
 }

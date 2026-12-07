@@ -5,13 +5,13 @@
 <tr><th>Pseudo</th><th>Email</th><th>Rôle</th><th>Actions</th></tr>
 <?php foreach ($utilisateurs as $u): ?>
 <tr>
-    <td><?= htmlspecialchars($u['pseudo']) ?></td>
-    <td><?= htmlspecialchars($u['email']) ?></td>
-    <td><?= $u['role'] ?></td>
+    <td><?= htmlspecialchars($u->getPseudo()) ?></td>
+    <td><?= htmlspecialchars($u->getEmail()) ?></td>
+    <td><?= $u->getRole() ?></td>
     <td>
-        <a href="index.php?action=utilisateurDetail&id=<?= $u['id_user'] ?>">Voir</a>
-        <a href="index.php?action=utilisateurModifier&id=<?= $u['id_user'] ?>">Modifier</a>
-        <a href="index.php?action=utilisateurSupprimer&id=<?= $u['id_user'] ?>" onclick="return confirm('Sûr ?')">Supprimer</a>
+        <a href="index.php?action=utilisateurDetail&id=<?= $u->getIdUser() ?>">Voir</a>
+        <a href="index.php?action=utilisateurModifier&id=<?= $u->getIdUser() ?>">Modifier</a>
+        <a href="index.php?action=utilisateurSupprimer&id=<?= $u->getIdUser() ?>" onclick="return confirm('Sûr ?')">Supprimer</a>
     </td>
 </tr>
 <?php endforeach; ?>

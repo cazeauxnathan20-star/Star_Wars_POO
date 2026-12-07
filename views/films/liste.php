@@ -8,16 +8,16 @@
 <?php foreach ($films as $f): ?>
   <div class="sw-entity-card">
     <div class="sw-entity-media">
-      <img alt="Film <?= htmlspecialchars($f['titre'] ?? '') ?>" src="<?= htmlspecialchars($f['image_url'] ?? '') ?>" loading="lazy">
+      <img alt="Film <?= htmlspecialchars($f->getTitre() ?? '') ?>" src="<?= htmlspecialchars($f->getImageUrl() ?? '') ?>" loading="lazy">
     </div>
     <div class="sw-entity-body">
-      <h3 class="sw-entity-title">Episode <?= $f['episode'] ?></h3>
-      <p class="sw-entity-subtitle" style="margin:0 0 .5rem;"><?= htmlspecialchars($f['titre']) ?></p>
-      <p style="margin:0;color:var(--muted);">Sortie : <?= $f['date_sortie'] ?></p>
+      <h3 class="sw-entity-title">Episode <?= $f->getEpisode() ?></h3>
+      <p class="sw-entity-subtitle" style="margin:0 0 .5rem;"><?= htmlspecialchars($f->getTitre()) ?></p>
+      <p style="margin:0;color:var(--muted);">Sortie : <?= $f->getDateSortie() ?></p>
       <div style="margin-top:0.9rem; display:flex; gap:0.6rem; flex-wrap:wrap;">
-        <a href="index.php?action=filmDetail&id=<?= $f['id_film'] ?>" class="button button--secondary">Voir</a>
-        <?php if ($estAdmin): ?><a href="index.php?action=filmModifier&id=<?= $f['id_film'] ?>" class="button button--secondary">Modifier</a><?php endif; ?>
-        <?php if ($estAdmin): ?><a href="index.php?action=filmSupprimer&id=<?= $f['id_film'] ?>" class="button button--secondary" onclick="return confirm('Sûr ?')">Supprimer</a><?php endif; ?>
+        <a href="index.php?action=filmDetail&id=<?= $f->getIdFilm() ?>" class="button button--secondary">Voir</a>
+        <?php if ($estAdmin): ?><a href="index.php?action=filmModifier&id=<?= $f->getIdFilm() ?>" class="button button--secondary">Modifier</a><?php endif; ?>
+        <?php if ($estAdmin): ?><a href="index.php?action=filmSupprimer&id=<?= $f->getIdFilm() ?>" class="button button--secondary" onclick="return confirm('Sûr ?')">Supprimer</a><?php endif; ?>
       </div>
     </div>
   </div>

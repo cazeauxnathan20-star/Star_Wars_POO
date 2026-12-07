@@ -1,43 +1,27 @@
 <?php
 
-class Affiliation
+class Affiliation extends Entity
 {
-    private PDO $pdo;
+    private $idAffiliation;
+    private $nom;
 
-    public function __construct(PDO $pdo)
+    public function getIdAffiliation()
     {
-        $this->pdo = $pdo;
+        return $this->idAffiliation;
     }
 
-    public function getAll()
+    public function setIdAffiliation($idAffiliation)
     {
-        return $this->pdo->query("SELECT * FROM affiliation")->fetchAll();
+        $this->idAffiliation = $idAffiliation;
     }
 
-    public function getById(int $id)
+    public function getNom()
     {
-        $statement = $this->pdo->prepare("SELECT * FROM affiliation WHERE id_affiliation = :id");
-        $statement->execute([':id' => $id]);
-        return $statement->fetch();
+        return $this->nom;
     }
 
-    public function create(array $data)
+    public function setNom($nom)
     {
-        $statement = $this->pdo->prepare("INSERT INTO affiliation (nom) VALUES (:nom)");
-        $statement->execute($data);
-    }
-
-    public function update(array $data)
-    {
-        $statement = $this->pdo->prepare(
-            "UPDATE affiliation SET nom = :nom WHERE id_affiliation = :id"
-        );
-        $statement->execute($data);
-    }
-
-    public function delete(int $id)
-    {
-        $statement = $this->pdo->prepare("DELETE FROM affiliation WHERE id_affiliation = :id");
-        $statement->execute([':id' => $id]);
+        $this->nom = $nom;
     }
 }

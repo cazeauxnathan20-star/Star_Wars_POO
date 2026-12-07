@@ -5,7 +5,7 @@
     <label>Personnage :
         <select name="id_personnage">
             <?php foreach ($personnages as $p): ?>
-                <option value="<?= $p['id_personnage'] ?>"><?= htmlspecialchars($p['prenom'] . ' ' . $p['nom']) ?></option>
+                <option value="<?= $p->getIdPersonnage() ?>"><?= htmlspecialchars($p->getPrenom() . ' ' . $p->getNom()) ?></option>
             <?php endforeach; ?>
         </select>
     </label><br>

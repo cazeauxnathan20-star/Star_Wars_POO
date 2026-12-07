@@ -1,48 +1,60 @@
 <?php
 
-class Film
+class Film extends Entity
 {
-    private PDO $pdo;
+    private $idFilm;
+    private $titre;
+    private $dateSortie;
+    private $episode;
+    private $imageUrl;
 
-    public function __construct(PDO $pdo)
+    public function getIdFilm()
     {
-        $this->pdo = $pdo;
+        return $this->idFilm;
     }
 
-    public function getAll()
+    public function setIdFilm($idFilm)
     {
-        return $this->pdo->query("SELECT * FROM film ORDER BY episode")->fetchAll();
+        $this->idFilm = $idFilm;
     }
 
-    public function getById(int $id)
+    public function getTitre()
     {
-        $statement = $this->pdo->prepare("SELECT * FROM film WHERE id_film = :id");
-        $statement->execute([':id' => $id]);
-        return $statement->fetch();
+        return $this->titre;
     }
 
-    public function create(array $data)
+    public function setTitre($titre)
     {
-        $statement = $this->pdo->prepare(
-            "INSERT INTO film (titre, date_sortie, episode, image_url)
-             VALUES (:titre, :date_sortie, :episode, :image_url)"
-        );
-        $statement->execute($data);
+        $this->titre = $titre;
     }
 
-    public function update(array $data)
+    public function getDateSortie()
     {
-        $statement = $this->pdo->prepare(
-            "UPDATE film
-             SET titre = :titre, date_sortie = :date_sortie, episode = :episode, image_url = :image_url
-             WHERE id_film = :id"
-        );
-        $statement->execute($data);
+        return $this->dateSortie;
     }
 
-    public function delete(int $id)
+    public function setDateSortie($dateSortie)
     {
-        $statement = $this->pdo->prepare("DELETE FROM film WHERE id_film = :id");
-        $statement->execute([':id' => $id]);
+        $this->dateSortie = $dateSortie;
+    }
+
+    public function getEpisode()
+    {
+        return $this->episode;
+    }
+
+    public function setEpisode($episode)
+    {
+        $this->episode = $episode;
+    }
+
+    public function getImageUrl()
+    {
+        return $this->imageUrl;
+    }
+
+    public function setImageUrl($imageUrl)
+    {
+        $this->imageUrl = $imageUrl;
     }
 }

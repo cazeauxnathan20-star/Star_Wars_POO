@@ -1,47 +1,60 @@
 <?php
 
-class Vaisseau
+class Vaisseau extends Entity
 {
-    private PDO $pdo;
+    private $idVaisseau;
+    private $nom;
+    private $type;
+    private $capacite;
+    private $image;
 
-    public function __construct(PDO $pdo)
+    public function getIdVaisseau()
     {
-        $this->pdo = $pdo;
+        return $this->idVaisseau;
     }
 
-    public function getAll()
+    public function setIdVaisseau($idVaisseau)
     {
-        return $this->pdo->query("SELECT * FROM vaisseau")->fetchAll();
+        $this->idVaisseau = $idVaisseau;
     }
 
-    public function getById(int $id)
+    public function getNom()
     {
-        $statement = $this->pdo->prepare("SELECT * FROM vaisseau WHERE id_vaisseau = :id");
-        $statement->execute([':id' => $id]);
-        return $statement->fetch();
+        return $this->nom;
     }
 
-    public function create(array $data)
+    public function setNom($nom)
     {
-        $statement = $this->pdo->prepare(
-            "INSERT INTO vaisseau (nom, type, capacite, image)
-             VALUES (:nom, :type, :capacite, :image)"
-        );
-        $statement->execute($data);
+        $this->nom = $nom;
     }
 
-    public function update(array $data)
+    public function getType()
     {
-        $statement = $this->pdo->prepare(
-            "UPDATE vaisseau SET nom = :nom, type = :type, capacite = :capacite, image = :image
-             WHERE id_vaisseau = :id"
-        );
-        $statement->execute($data);
+        return $this->type;
     }
 
-    public function delete(int $id)
+    public function setType($type)
     {
-        $statement = $this->pdo->prepare("DELETE FROM vaisseau WHERE id_vaisseau = :id");
-        $statement->execute([':id' => $id]);
+        $this->type = $type;
+    }
+
+    public function getCapacite()
+    {
+        return $this->capacite;
+    }
+
+    public function setCapacite($capacite)
+    {
+        $this->capacite = $capacite;
+    }
+
+    public function getImage()
+    {
+        return $this->image;
+    }
+
+    public function setImage($image)
+    {
+        $this->image = $image;
     }
 }
